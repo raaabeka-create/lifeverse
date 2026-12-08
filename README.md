@@ -18,21 +18,32 @@ Open http://localhost:3000.
 
 - Next.js 15, React 19 and TypeScript
 - Tailwind CSS
-- Supabase Postgres for cloud saves (authentication integration is the next milestone)
+- Supabase Auth (email magic links) and Postgres cloud saves
 
-## Supabase
+## Supabase configuration
 
-The initial `lives` table is deployed to the connected Supabase project. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` to enable client integration when implemented. Row-level security restricts each save to its owner.
+Add your Supabase project URL and publishable (or legacy anon) key to `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+```
+
+The `public.lives` table is deployed in the connected project. Row-level security ensures users can only read and modify their own saves. The app keeps a local browser save and supports explicit cloud save/load after email-link sign-in. Configure the Supabase Auth Site URL and allowed redirect URLs to include the app's origin before using magic-link authentication.
 
 ## Gameplay prototype
 
-Character creation, yearly progression, attributes, money, relationships, random life events and decision consequences.
+- Character creation and birthplace selection
+- Yearly progression and life-stage transitions
+- Health, happiness, intelligence, appearance and discipline
+- Relationships, reputation, cash, occupation and education
+- Life events with consequential choices
+- Local autosave and authenticated cloud save/load
 
 ## Roadmap
 
-1. Authentication and durable cloud saves.
-2. Expanded education, careers, finance and relationships.
-3. Family, legal, health-care and legacy systems.
-4. Content balancing, automated tests, achievements and deployment.
+1. Deeper education, career, finance and relationship systems.
+2. Family, legal, health-care and legacy systems.
+3. Content balancing, automated tests, achievements and deployment.
 
-This is an original project using life-simulation genre conventions; it does not copy proprietary game assets, text or branding.
+This is an original project using familiar life-simulation genre conventions; it does not copy proprietary game assets, text or branding.
