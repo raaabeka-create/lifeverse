@@ -17,7 +17,7 @@ const statLabels: { key: StatName; label: string; icon: typeof Heart }[] = [
 const money = (value: number) => new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", maximumFractionDigits: 0 }).format(value);
 
 type CloudLife = {
-  id: string; name: string; age: number; birth_year: number; current_year: number;
+  id: string; name: string; origin: string; age: number; birth_year: number; current_year: number;
   occupation: string; education: string; money: number; stats: LifeState["stats"];
   relationships: number; reputation: number; history: string[]; is_alive: boolean;
 };
@@ -77,7 +77,7 @@ export default function LifeSimulator() {
     else {
       const row = data as CloudLife;
       setLife({
-        id: row.id, name: row.name, origin: "Cloud save", age: row.age, birthYear: row.birth_year,
+        id: row.id, name: row.name, origin: row.origin ?? "Ghana", age: row.age, birthYear: row.birth_year,
         year: row.current_year, occupation: row.occupation, education: row.education, money: Number(row.money),
         stats: row.stats, relationships: row.relationships, reputation: row.reputation,
         history: row.history ?? [], pendingEvent: null, isAlive: row.is_alive
@@ -93,7 +93,7 @@ export default function LifeSimulator() {
     const { data: userData } = await supabase.auth.getUser();
     if (!userData.user) { setNotice("Sign in before saving to the cloud."); setBusy(false); return; }
     const payload = {
-      user_id: userData.user.id, name: life.name, age: life.age, birth_year: life.birthYear,
+      user_id: userData.user.id, name: life.name, origin: life.origin, age: life.age, birth_year: life.birthYear,
       current_year: life.year, occupation: life.occupation, education: life.education,
       money: life.money, stats: life.stats, relationships: life.relationships,
       reputation: life.reputation, history: life.history, is_alive: life.isAlive
