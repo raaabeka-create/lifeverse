@@ -6,6 +6,7 @@ create table if not exists public.lives (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   name text not null check (char_length(name) between 1 and 32),
+  origin text not null default 'Ghana',
   age integer not null default 0 check (age between 0 and 120),
   birth_year integer not null,
   current_year integer not null,
