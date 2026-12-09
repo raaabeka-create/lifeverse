@@ -1,33 +1,105 @@
 import type { LifeEvent } from "./types";
 
 export const LIFE_EVENTS: LifeEvent[] = [
-  { id: "school-friend", title: "A new friendship", description: "Someone in your class seems interested in getting to know you. They invite you to spend the afternoon together.", choices: [
-    { id: "accept", label: "Spend time together", description: "Build a new connection.", effects: { happiness: 7, relationships: 5 }, log: "You spent the afternoon with a new friend." },
-    { id: "study", label: "Stay home and study", description: "Invest in your education.", effects: { intelligence: 5, discipline: 3, happiness: -2 }, log: "You chose to study instead of going out." }
-  ]},
-  { id: "part-time", title: "A part-time opportunity", description: "A local shop is looking for someone to help after school. The hours are manageable, but it will take up some of your free time.", choices: [
-    { id: "work", label: "Take the job", description: "Earn a little money and experience.", effects: { discipline: 3, happiness: -1, money: 450 }, log: "You took a part-time job and earned GH₵450." },
-    { id: "decline", label: "Decline politely", description: "Keep your schedule open.", effects: { happiness: 2 }, log: "You declined the part-time job." }
-  ]},
-  { id: "fitness", title: "A chance to get active", description: "A community sports group is welcoming new members. Joining could improve your health, but it will require consistency.", choices: [
-    { id: "join", label: "Join the group", description: "Make time for regular exercise.", effects: { health: 6, happiness: 3, discipline: 2 }, log: "You joined a local sports group." },
-    { id: "skip", label: "Not right now", description: "Focus on other priorities.", effects: { happiness: 1 }, log: "You decided not to join the sports group." }
-  ]},
-  { id: "family", title: "A family responsibility", description: "Your family needs help with an important task. You can step in, but it means sacrificing some personal time.", choices: [
-    { id: "help", label: "Make time to help", description: "Strengthen family bonds.", effects: { relationships: 8, happiness: 2, discipline: 2 }, log: "You made time for your family." },
-    { id: "decline", label: "Focus on your own plans", description: "Protect your personal time.", effects: { happiness: 1, relationships: -4 }, log: "You prioritised your own plans." }
-  ]},
-  { id: "investment", title: "A financial decision", description: "A trusted contact introduces you to a small business opportunity. It has potential, but there is no guaranteed return.", choices: [
-    { id: "invest", label: "Invest GH₵300", description: "Take a measured risk.", effects: { money: -300, reputation: 2, discipline: 2 }, log: "You invested GH₵300 in a small venture." },
-    { id: "save", label: "Keep your money", description: "Choose financial stability.", effects: { discipline: 3 }, log: "You decided to keep your savings." }
-  ]}
+  {
+    id: "early-childhood", title: "🌈 A little world opens up", description: "You are discovering the world around you. Your family is choosing how to spend a special day with you.",
+    choices: [
+      { id: "park", label: "🛝 Spend the day at the park", description: "Play, explore and enjoy the sunshine.", effects: { happiness: 8, health: 3 }, log: "You spent a joyful day playing at the park." },
+      { id: "books", label: "📚 Discover picture books", description: "Build curiosity and early learning.", effects: { intelligence: 6, happiness: 3 }, log: "Your family introduced you to picture books." },
+      { id: "family", label: "🏡 Have a family day", description: "Grow close to the people around you.", effects: { relationships: 7, happiness: 4 }, log: "You enjoyed a memorable family day." },
+      { id: "music", label: "🎵 Try music and dancing", description: "Explore rhythm and creativity.", effects: { happiness: 6, looks: 1 }, log: "You discovered how much you enjoy music and dancing." }
+    ]
+  },
+  {
+    id: "school-life", title: "🎒 A new school year", description: "School brings new faces, new interests and a few decisions about how you spend your time.",
+    choices: [
+      { id: "top-student", label: "🏆 Aim for the top of the class", description: "Work hard and strengthen your academic skills.", effects: { intelligence: 8, discipline: 5, happiness: -2 }, log: "You worked hard and earned strong grades." },
+      { id: "sports-team", label: "⚽ Join a sports team", description: "Build fitness, teamwork and friendships.", effects: { health: 7, relationships: 4, happiness: 4 }, log: "You joined a school sports team." },
+      { id: "creative-club", label: "🎨 Join an arts club", description: "Develop creativity and meet like-minded people.", effects: { happiness: 6, intelligence: 3, relationships: 3 }, log: "You explored your creative side in an arts club." },
+      { id: "make-friends", label: "🤝 Focus on making friends", description: "Build a wider social circle.", effects: { relationships: 8, happiness: 5, reputation: 2 }, log: "You made new friends and became more outgoing." },
+      { id: "help-school", label: "💚 Volunteer at school", description: "Help others and build a positive reputation.", effects: { reputation: 7, relationships: 4, discipline: 3 }, log: "You volunteered and earned the respect of your school community." }
+    ]
+  },
+  {
+    id: "teen-direction", title: "🧭 What kind of teenager will you be?", description: "Your interests are taking shape. There are several ways to spend your time and build your future.",
+    choices: [
+      { id: "exam-focus", label: "📖 Prepare seriously for exams", description: "Prioritise grades and future opportunities.", effects: { intelligence: 9, discipline: 6, happiness: -3 }, log: "You committed to a serious exam preparation routine." },
+      { id: "learn-skill", label: "💻 Learn a digital skill", description: "Start building practical skills early.", effects: { intelligence: 6, discipline: 5, reputation: 2 }, log: "You began learning a useful digital skill." },
+      { id: "sports", label: "🏀 Pursue sports", description: "Train consistently and compete.", effects: { health: 8, happiness: 5, reputation: 2 }, log: "You dedicated more time to sports." },
+      { id: "social", label: "🎉 Enjoy an active social life", description: "Make memories and deepen friendships.", effects: { happiness: 8, relationships: 7, discipline: -2 }, log: "You became more socially active and made lasting memories." },
+      { id: "small-business", label: "🧁 Start a tiny side hustle", description: "Try selling a product or service.", effects: { money: 250, discipline: 5, reputation: 3, happiness: 2 }, log: "You started a small teenage side hustle and earned GH₵250." }
+    ]
+  },
+  {
+    id: "first-income", title: "💼 Your first chance to earn", description: "A local business has opportunities for young people. You can earn, learn or focus on other priorities.",
+    choices: [
+      { id: "retail", label: "🛍️ Take a shop assistant role", description: "Earn money and learn customer service.", effects: { money: 650, discipline: 5, reputation: 2 }, log: "You worked part-time as a shop assistant and earned GH₵650." },
+      { id: "tutor", label: "✏️ Tutor younger students", description: "Earn while reinforcing what you know.", effects: { money: 500, intelligence: 4, reputation: 4 }, log: "You tutored younger students and earned GH₵500." },
+      { id: "apprentice", label: "🧰 Start an apprenticeship", description: "Learn a trade from an experienced professional.", effects: { intelligence: 5, discipline: 7, relationships: 2 }, log: "You began an apprenticeship and gained practical experience." },
+      { id: "rest", label: "🌴 Keep your free time", description: "Protect your studies and personal wellbeing.", effects: { happiness: 5, health: 2 }, log: "You chose to focus on school and personal time." }
+    ]
+  },
+  {
+    id: "after-school", title: "🎓 A big decision after school", description: "You are approaching adulthood. Your next step could shape your education, career and finances.",
+    choices: [
+      { id: "university", label: "🏛️ Apply to university", description: "Pursue a degree and wider career options.", effects: { intelligence: 8, money: -700, discipline: 5 }, log: "You applied to university and invested in higher education." },
+      { id: "technical", label: "🔧 Choose technical or vocational training", description: "Build hands-on, employable skills.", effects: { intelligence: 6, discipline: 7, money: -300 }, log: "You enrolled in technical or vocational training." },
+      { id: "business", label: "🚀 Start a small business", description: "Take an entrepreneurial route.", effects: { money: -250, discipline: 6, reputation: 5 }, log: "You launched a small business venture." },
+      { id: "work", label: "👔 Find full-time work", description: "Start earning and gaining experience.", effects: { money: 900, discipline: 4, reputation: 3 }, log: "You entered the workforce and earned your first full-time income." },
+      { id: "gap-year", label: "✈️ Take a structured gap year", description: "Volunteer, explore and decide what comes next.", effects: { happiness: 7, relationships: 3, intelligence: 2 }, log: "You took a gap year to explore your interests and plan your next step." }
+    ]
+  },
+  {
+    id: "young-adult", title: "🌍 Your twenties, your direction", description: "New opportunities are appearing. You can invest in your career, relationships, health or independence.",
+    choices: [
+      { id: "promotion", label: "📈 Push for career growth", description: "Take on responsibility and pursue advancement.", effects: { money: 1200, discipline: 6, reputation: 5, happiness: -2 }, log: "You pursued career growth and increased your earnings by GH₵1,200." },
+      { id: "travel", label: "🧳 Travel and explore", description: "Experience new places and perspectives.", effects: { money: -500, happiness: 9, intelligence: 3, relationships: 2 }, log: "You travelled and broadened your perspective." },
+      { id: "relationship", label: "❤️ Invest in a relationship", description: "Make time for someone important.", effects: { relationships: 9, happiness: 6 }, log: "You invested time and care in an important relationship." },
+      { id: "fitness", label: "🏋️ Commit to your health", description: "Build a sustainable fitness routine.", effects: { health: 8, discipline: 5, happiness: 3 }, log: "You committed to a healthier lifestyle." },
+      { id: "invest", label: "💰 Start saving and investing", description: "Build financial habits for the future.", effects: { money: -400, discipline: 8, reputation: 2 }, log: "You started a savings and investment plan with GH₵400." }
+    ]
+  },
+  {
+    id: "adult-responsibility", title: "🏡 A new chapter of responsibility", description: "Your choices now affect more than just you. Think about stability, family, purpose and long-term plans.",
+    choices: [
+      { id: "home", label: "🏠 Save towards a home", description: "Prioritise long-term security.", effects: { money: -1000, discipline: 7, happiness: 3 }, log: "You put GH₵1,000 towards a future home." },
+      { id: "family", label: "👨‍👩‍👧 Spend more time with family", description: "Strengthen your support network.", effects: { relationships: 10, happiness: 6 }, log: "You made family a bigger priority." },
+      { id: "entrepreneur", label: "📦 Expand a business idea", description: "Take a calculated risk on growth.", effects: { money: -600, reputation: 7, discipline: 6 }, log: "You invested GH₵600 in expanding a business idea." },
+      { id: "mentor", label: "🌟 Mentor someone younger", description: "Share your experience and give back.", effects: { reputation: 8, relationships: 5, happiness: 4 }, log: "You mentored someone and made a positive impact." },
+      { id: "career-change", label: "🔄 Retrain for a new career", description: "Invest in a fresh professional direction.", effects: { money: -450, intelligence: 6, discipline: 7 }, log: "You invested in training for a new career path." }
+    ]
+  },
+  {
+    id: "midlife", title: "🌅 A moment to reassess", description: "You have experience behind you and many possibilities ahead. What deserves more of your attention?",
+    choices: [
+      { id: "wellness", label: "🧘 Put wellbeing first", description: "Slow down and build healthier routines.", effects: { health: 9, happiness: 6, discipline: 3 }, log: "You made wellbeing a priority." },
+      { id: "legacy", label: "🏆 Build a lasting legacy", description: "Support a cause or community project.", effects: { reputation: 10, relationships: 5, money: -300 }, log: "You supported a community project with GH₵300." },
+      { id: "business-growth", label: "📊 Grow your assets", description: "Review your finances and pursue growth carefully.", effects: { money: 900, discipline: 5, happiness: 2 }, log: "You reviewed your finances and improved your position by GH₵900." },
+      { id: "reconnect", label: "📞 Reconnect with old friends", description: "Revive relationships that matter.", effects: { relationships: 9, happiness: 6 }, log: "You reconnected with old friends." },
+      { id: "new-hobby", label: "🎸 Discover a new hobby", description: "Make room for curiosity and enjoyment.", effects: { happiness: 8, intelligence: 2, health: 2 }, log: "You discovered a new hobby that brought fresh energy." }
+    ]
+  },
+  {
+    id: "senior-years", title: "🌻 Make the most of this chapter", description: "Your priorities may be changing. You can share wisdom, nurture connections or enjoy new experiences.",
+    choices: [
+      { id: "grandparent", label: "👨‍👩‍👧‍👦 Be present for loved ones", description: "Create memories with the people closest to you.", effects: { relationships: 10, happiness: 7 }, log: "You spent meaningful time with loved ones." },
+      { id: "volunteer", label: "🤲 Volunteer in your community", description: "Give your time and experience to others.", effects: { reputation: 9, happiness: 5, relationships: 4 }, log: "You volunteered and supported your community." },
+      { id: "teach", label: "📚 Pass on your knowledge", description: "Teach a skill or share life lessons.", effects: { reputation: 7, intelligence: 3, relationships: 5 }, log: "You shared your knowledge with the next generation." },
+      { id: "garden", label: "🌺 Enjoy a peaceful hobby", description: "Find joy in a slower pace.", effects: { health: 4, happiness: 8 }, log: "You found happiness in a peaceful new hobby." },
+      { id: "adventure", label: "🚂 Take one more adventure", description: "Explore somewhere you have always wanted to visit.", effects: { money: -350, happiness: 9, health: 2 }, log: "You took a memorable trip and spent GH₵350." }
+    ]
+  }
 ];
 
 export function eventForAge(age: number, seed: number): LifeEvent {
-  const eligible = LIFE_EVENTS.filter(event => {
-    if (event.id === "part-time") return age >= 15;
-    if (event.id === "investment") return age >= 21;
-    return true;
-  });
-  return eligible[Math.abs(seed) % eligible.length];
+  const pool = age < 5 ? LIFE_EVENTS.filter(event => event.id === "early-childhood")
+    : age < 13 ? LIFE_EVENTS.filter(event => event.id === "school-life")
+    : age < 15 ? LIFE_EVENTS.filter(event => event.id === "teen-direction" || event.id === "school-life")
+    : age < 18 ? LIFE_EVENTS.filter(event => event.id === "teen-direction" || event.id === "first-income")
+    : age < 22 ? LIFE_EVENTS.filter(event => event.id === "after-school" || event.id === "young-adult")
+    : age < 30 ? LIFE_EVENTS.filter(event => event.id === "young-adult")
+    : age < 45 ? LIFE_EVENTS.filter(event => event.id === "adult-responsibility" || event.id === "young-adult")
+    : age < 65 ? LIFE_EVENTS.filter(event => event.id === "midlife" || event.id === "adult-responsibility")
+    : LIFE_EVENTS.filter(event => event.id === "senior-years" || event.id === "midlife");
+  return pool[Math.abs(seed) % pool.length];
 }
