@@ -91,7 +91,57 @@ export const LIFE_EVENTS: LifeEvent[] = [
   }
 ];
 
+const EARLY_CHILDHOOD_EVENTS: Record<number, LifeEvent[]> = {
+  1: [
+    { id: "first-word", title: "🗣️ Your first word", description: "After months of babbling, you say a word that sounds like “mama” or “dada”. Your family reacts with excitement.", choices: [
+      { id: "mama", label: "👩 Say “mama” again", description: "You reach for your mother or maternal caregiver.", effects: { happiness: 4, relationships: 4 }, log: "Your first clear word sounded like “mama”, creating a treasured family memory." },
+      { id: "dada", label: "👨 Say “dada” again", description: "You reach for your father or paternal caregiver.", effects: { happiness: 4, relationships: 4 }, log: "Your first clear word sounded like “dada”, and your family celebrated." },
+      { id: "babble", label: "😄 Keep babbling", description: "You are not ready to repeat it on command.", effects: { happiness: 3 }, log: "You kept babbling happily while everyone tried to get you to repeat your first word." }
+    ] },
+    { id: "first-steps", title: "👣 Your first wobbly steps", description: "You pull yourself up beside the sofa. A few uncertain steps are suddenly possible.", choices: [
+      { id: "try-walk", label: "🚶 Try walking towards your caregiver", description: "You take a few wobbly steps.", effects: { health: 2, happiness: 4 }, log: "You took some of your first wobbly steps with your family cheering you on." },
+      { id: "crawl", label: "🐾 Crawl instead", description: "The floor is still the safer option.", effects: { happiness: 2 }, log: "You decided crawling was still the quickest way to get around." }
+    ] }
+  ],
+  2: [
+    { id: "terrible-twos", title: "😤 The little word is “NO!”", description: "You want to do everything yourself. Your caregiver asks you to put away a toy, and you have strong feelings about it.", choices: [
+      { id: "tantrum", label: "😭 Throw a tantrum", description: "You cry and protest loudly.", effects: { happiness: -2 }, log: "You had a toddler tantrum when asked to put your toys away." },
+      { id: "try", label: "🧸 Try putting one toy away", description: "You cooperate for a moment.", effects: { discipline: 2, relationships: 2 }, log: "You tried putting a toy away with a little help." },
+      { id: "distract", label: "🏃 Run off to something else", description: "Something more interesting catches your eye.", effects: { happiness: 2 }, log: "You quickly found something else to explore." }
+    ] },
+    { id: "potty-training", title: "🚽 Potty-training practice", description: "Your caregiver is helping you learn to use the potty. Accidents are part of learning.", choices: [
+      { id: "potty-try", label: "🌟 Give it a try", description: "You sit on the potty with encouragement.", effects: { discipline: 2, happiness: 2 }, log: "You made progress with potty training after a patient practice session." },
+      { id: "accident", label: "😬 Have an accident", description: "You are still learning to recognise the signs.", effects: { happiness: -1 }, log: "You had a potty-training accident. Your caregiver helped you clean up." }
+    ] }
+  ],
+  3: [
+    { id: "imaginary-friend", title: "🧚 Someone only you can see", description: "You have started talking to an imaginary friend during playtime. Your family wonders who you are chatting with.", choices: [
+      { id: "make-believe", label: "🎭 Invite your imaginary friend to play", description: "Your imagination takes over.", effects: { happiness: 4, intelligence: 2 }, log: "You spent the afternoon playing with an imaginary friend." },
+      { id: "tell-family", label: "🗨️ Tell your family about them", description: "You excitedly explain your new friend.", effects: { relationships: 3, happiness: 2 }, log: "You told your family stories about your imaginary friend." }
+    ] },
+    { id: "scary-dog", title: "🐕 A big dog barks", description: "A dog barks nearby while you are out with your caregiver. It startles you.", choices: [
+      { id: "hold-close", label: "🤗 Cling to your caregiver", description: "You feel safer close to someone you trust.", effects: { relationships: 3 }, log: "You held tightly to your caregiver when a dog startled you." },
+      { id: "watch-dog", label: "👀 Watch from a safe distance", description: "You stay close but let your curiosity win.", effects: { happiness: 2, intelligence: 1 }, log: "You watched the dog from a safe distance and slowly became curious." }
+    ] }
+  ],
+  4: [
+    { id: "preschool", title: "🎒 Your first day at preschool", description: "You arrive somewhere new with colourful books, toys and other children. Your caregiver is getting ready to leave.", choices: [
+      { id: "wave", label: "👋 Wave goodbye and explore", description: "You are curious about the room.", effects: { happiness: 3, intelligence: 2, discipline: 1 }, log: "You explored preschool and began getting comfortable away from home." },
+      { id: "cling", label: "🥺 Hold on to your caregiver", description: "You need a little more reassurance.", effects: { relationships: 2 }, log: "You found it difficult to say goodbye, so your caregiver stayed to comfort you." },
+      { id: "quiet", label: "📚 Sit quietly with a book", description: "You observe the room before joining in.", effects: { intelligence: 2, happiness: 1 }, log: "You spent your first preschool morning quietly exploring picture books." }
+    ] },
+    { id: "first-friend", title: "🧩 A new friend at playtime", description: "Another child reaches for the blocks you are playing with. You have a chance to connect.", choices: [
+      { id: "share", label: "🤝 Share the blocks", description: "You build something together.", effects: { relationships: 4, happiness: 3 }, log: "You shared your toys and made an early childhood friend." },
+      { id: "keep", label: "🧸 Keep playing alone", description: "You prefer your own game today.", effects: { happiness: 1 }, log: "You chose to play by yourself for a while." }
+    ] }
+  ]
+};
+
 export function eventForAge(age: number, seed: number): LifeEvent {
+  if (age >= 1 && age <= 4) {
+    const earlyPool = EARLY_CHILDHOOD_EVENTS[age] ?? [];
+    return earlyPool[Math.abs(seed) % earlyPool.length];
+  }
   const pool = age < 5 ? LIFE_EVENTS.filter(event => event.id === "early-childhood")
     : age < 13 ? LIFE_EVENTS.filter(event => event.id === "school-life")
     : age < 15 ? LIFE_EVENTS.filter(event => event.id === "teen-direction" || event.id === "school-life")
