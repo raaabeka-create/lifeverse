@@ -39,24 +39,6 @@ export default function LifeSimulator() {
   const [cloudSaved, setCloudSaved] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [advancing, setAdvancing] = useState(false);
-  const [worldClock, setWorldClock] = useState({ minutes: 8 * 60, day: 1 });
-  const [clockSpeed, setClockSpeed] = useState(1);
-  const [clockPaused, setClockPaused] = useState(false);
-  useEffect(() => {
-    if (!life || clockPaused) return;
-    const timer = window.setInterval(() => {
-      setWorldClock(current => {
-        const total = current.minutes + clockSpeed;
-        return total >= 24 * 60 ? { minutes: total % (24 * 60), day: current.day + 1 } : { ...current, minutes: total };
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [life?.id, clockPaused, clockSpeed]);
-  const worldTime = useMemo(() => {
-    const hour = Math.floor(worldClock.minutes / 60);
-    const minute = worldClock.minutes % 60;
-    return { display: `${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`, period: hour >= 6 && hour < 18 ? "DAYLIGHT" : "NIGHT" };
-  }, [worldClock.minutes]);
   const stage = useMemo(() => life ? getLifeStage(life.age).replaceAll("_", " ") : "", [life]);
   const availableActions = useMemo(() => life ? getAvailableActions(life) : [], [life]);
   const assessment = useMemo(() => life ? getLifeAssessment(life) : null, [life]);
@@ -220,7 +202,7 @@ export default function LifeSimulator() {
             <p className="mb-5 text-xs font-bold tracking-[.25em] text-moss">A LIFE IN YOUR HANDS</p>
             <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-tight md:text-6xl">Every choice creates a different life.</h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-stone-600">Choose where your story begins. Your starting age shapes the experiences, relationships and opportunities waiting for you.</p>
-            <div className="welcome-art mt-8"><div className="welcome-art-shade" /><div className="welcome-art-content"><span className="welcome-art-kicker">✨ A WORLD OF POSSIBILITIES</span><h2>Big dreams.<br />Unexpected turns.</h2><p>Build a life that is unmistakably yours.</p><div className="welcome-art-tags"><span>Explore</span><span>Connect</span><span>Thrive</span></div></div><div className="welcome-art-orbit">✦</div></div>
+            <div className="welcome-copy mt-8 rounded-3xl p-7"><p className="text-xs font-black tracking-[.2em]">✨ YOUR STORY STARTS HERE</p><h2 className="mt-3 text-3xl font-black">Big dreams. Unexpected turns.</h2><p className="mt-3 max-w-md text-sm leading-6">Build relationships, develop your abilities, make difficult decisions and shape a life that is unmistakably yours.</p><div className="mt-5 flex flex-wrap gap-2 text-xs font-bold"><span>📚 Learn</span><span>💼 Earn</span><span>❤️ Connect</span><span>🌱 Grow</span></div></div>
           </section>
           <section className="create-card rounded-3xl border border-line bg-white p-5 shadow-soft md:p-7">
             <div className="mb-5 flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div><div><h2 className="text-2xl font-semibold">🌟 Create your life</h2><p className="mt-1 text-sm text-stone-500">First, choose the chapter you want to begin in.</p></div></div>
@@ -260,14 +242,12 @@ export default function LifeSimulator() {
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="text-lg font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="rounded-2xl bg-[#28264b] px-4 py-2 text-white shadow-lg"><div className="flex items-center gap-2 text-[10px] font-bold tracking-[.18em] text-white/55"><span className={clockPaused ? "h-2 w-2 rounded-full bg-amber-400" : "h-2 w-2 animate-pulse rounded-full bg-emerald-400"} /> WORLD CLOCK · {worldTime.period}</div><div className="mt-0.5 flex items-baseline gap-2"><span className="font-mono text-2xl font-black tabular-nums">{worldTime.display}</span><span className="text-[10px] text-white/55">DAY {worldClock.day}</span></div></div>
-            <div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm text-stone-500 shadow-sm"><span className="h-2 w-2 rounded-full bg-moss" /> {life.year} · AGE {life.age}</div>
+            <div className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-stone-600 shadow-sm">📅 YEAR {life.year} · AGE {life.age}</div>
           </div>
         </header>
-        <div className="world-scene mb-6 flex items-end rounded-3xl p-6 text-white md:p-8"><div><span className="rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">✨ YOUR STORY, YOUR WORLD</span><h2 className="mt-3 text-2xl font-bold md:text-3xl">Every year brings a new possibility.</h2><p className="mt-2 max-w-xl text-sm text-white/80">Explore, learn, build relationships and shape the life you want.</p></div></div>
+        <section className="mb-6 rounded-3xl bg-white/60 p-5 shadow-soft"><p className="text-xs font-black tracking-[.2em] text-[#7957e8]">✨ YOUR LIFE, YOUR DECISIONS</p><h2 className="mt-2 text-xl font-black text-[#302b62]">Every choice changes what happens next.</h2><p className="mt-1 text-sm text-stone-600">Manage your needs, spend your action points wisely and think about the long-term consequences.</p></section>
         <section className="world-hud mb-6 rounded-3xl p-4 md:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[10px] font-black tracking-[.2em] text-[#777895]">🎮 PLAYER STATUS</p><h2 className="text-lg font-black text-[#302b62]">Live character HUD</h2></div><div className="flex items-center gap-2"><label htmlFor="clock-speed" className="text-xs font-bold text-[#777895]">TIME SPEED</label><span className="rounded-lg bg-[#7957e8] px-2 py-1 text-xs font-black text-white">{clockSpeed}×</span><button type="button" onClick={() => setClockPaused(value => !value)} className="rounded-xl bg-[#28264b] px-3 py-2 text-xs font-bold text-white">{clockPaused ? "▶ Resume" : "Ⅱ Pause"}</button></div></div>
-          <div className="mt-3 flex items-center gap-3"><input id="clock-speed" aria-label="World clock speed" type="range" min="1" max="10" step="1" value={clockSpeed} onChange={event => setClockSpeed(Number(event.target.value))} className="world-speed-slider min-w-0 flex-1" /><span className="w-14 text-right text-xs font-bold text-[#5e42bd]">{clockSpeed} min/s</span></div>
+          <div><p className="text-[10px] font-black tracking-[.2em] text-[#777895]">🎮 PLAYER STATUS</p><h2 className="text-lg font-black text-[#302b62]">Your current condition</h2></div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatusBar label="❤️ Health" value={life.stats.health} color="coral" />
             <StatusBar label="😊 Happiness" value={life.stats.happiness} color="pink" />
@@ -278,7 +258,6 @@ export default function LifeSimulator() {
             <StatusBar label="🫂 Social" value={life.needs.social} color="purple" />
             <StatusBar label="🎯 Purpose" value={life.needs.purpose} color="blue" />
           </div>
-          <p className="mt-3 text-[10px] text-[#9293ad]">The world clock runs in real time. Your age and life events still advance through the yearly progression control.</p>
         </section>
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
           <section className="space-y-6">
