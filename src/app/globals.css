@@ -101,3 +101,87 @@ body {
   .welcome-art-content { padding: 23px; }
   .welcome-art-orbit { right: 7%; top: 9%; width: 44px; height: 44px; }
 }
+
+
+/* LIFEVERSE: richer world-building and responsive game feedback */
+:root {
+  --lv-violet: #7555d9;
+  --lv-coral: #ff806d;
+  --lv-gold: #ffc95c;
+  --lv-mint: #72d6bd;
+}
+.world-scene {
+  min-height: 205px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image:
+    linear-gradient(90deg, rgba(35, 27, 76, .9), rgba(55, 42, 111, .42) 70%, rgba(35, 27, 76, .18)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center 48%;
+  box-shadow: 0 18px 45px rgba(49, 37, 101, .16);
+}
+.world-scene::after {
+  content: "🌈";
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  font-size: clamp(46px, 8vw, 86px);
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.18));
+  opacity: .92;
+}
+.life-dashboard .life-panel {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.life-dashboard .life-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px rgba(49, 37, 101, .11) !important;
+}
+.life-dashboard .life-panel button:not(:disabled) {
+  transition: transform .18s ease, filter .18s ease, background .18s ease;
+}
+.life-dashboard .life-panel button:not(:disabled):hover { transform: translateY(-1px); filter: saturate(1.12); }
+.event-card {
+  border: 1px solid rgba(117, 85, 217, .16);
+  animation: event-pop .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.event-card button {
+  border-color: rgba(117, 85, 217, .16);
+  background: linear-gradient(110deg, #fff 0%, #fbf9ff 100%);
+}
+.event-card button:hover {
+  border-color: #7555d9;
+  background: linear-gradient(110deg, #f5f1ff 0%, #fff5f1 100%);
+  transform: translateX(3px);
+}
+.life-loading {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,128,109,.2), transparent 22rem),
+    radial-gradient(circle at 80% 75%, rgba(117,85,217,.2), transparent 25rem),
+    #f7f4ff;
+}
+.loading-orbit {
+  width: 76px; height: 76px; display: grid; place-items: center;
+  border-radius: 50%; font-size: 32px;
+  background: conic-gradient(from 0deg, #7555d9, #ff806d, #ffc95c, #72d6bd, #7555d9);
+  box-shadow: 0 0 0 9px rgba(117,85,217,.09), 0 14px 35px rgba(75,56,150,.2);
+  animation: orbit-spin 1.5s linear infinite;
+}
+.loading-orbit span {
+  width: 60px; height: 60px; display: grid; place-items: center;
+  border-radius: 50%; background: #fff;
+}
+.mini-spinner {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+  animation: orbit-spin .7s linear infinite;
+}
+.loading-progress { animation: progress-fill 950ms ease-out both; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
+@keyframes event-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 640px) {
+  .world-scene { min-height: 185px; padding-right: 90px; }
+  .world-scene::after { right: 4%; top: 16%; font-size: 48px; }
+}
