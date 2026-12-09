@@ -9,3 +9,95 @@ body { margin: 0; background: #f5f4ef; color: #17211d; font-family: Arial, Helve
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 ::selection { background: #dce8dc; color: #17211d; }
+
+
+:root {
+  --lv-ink: #202044;
+  --lv-violet: #7555d9;
+  --lv-coral: #ff806d;
+  --lv-gold: #ffc95c;
+  --lv-mint: #72d6bd;
+  --lv-paper: #f7f4ff;
+  color-scheme: light;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(255, 201, 92, .22), transparent 28rem),
+    radial-gradient(ellipse at 92% 14%, rgba(117, 85, 217, .15), transparent 32rem),
+    #f7f4ff;
+  color: #202044;
+}
+::selection { background: #d8ccff; color: #202044; }
+.life-welcome, .life-dashboard { position: relative; isolation: isolate; }
+.life-welcome {
+  background:
+    radial-gradient(circle at 5% 55%, rgba(255, 128, 109, .12), transparent 23rem),
+    radial-gradient(circle at 95% 80%, rgba(114, 214, 189, .18), transparent 25rem);
+}
+.life-welcome header, .life-dashboard header { color: #29254b; }
+.welcome-copy h1 { color: #29254b; }
+.welcome-copy > p:first-child { color: #7555d9 !important; }
+.welcome-art {
+  min-height: 245px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+  color: white;
+  background-image:
+    linear-gradient(90deg, rgba(29, 25, 65, .86) 0%, rgba(29, 25, 65, .5) 55%, rgba(29, 25, 65, .08) 100%),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85");
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 20px 55px rgba(63, 49, 122, .2);
+}
+.welcome-art-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(117, 85, 217, .35), transparent 65%);
+}
+.welcome-art-content { position: relative; padding: 28px; max-width: 390px; }
+.welcome-art-kicker { font-size: 10px; letter-spacing: .22em; font-weight: 800; color: #ffe2a1; }
+.welcome-art-content h2 { margin-top: 13px; font-size: clamp(27px, 4vw, 38px); line-height: 1.05; font-weight: 750; letter-spacing: -.04em; }
+.welcome-art-content p { margin-top: 12px; color: rgba(255,255,255,.82); font-size: 13px; }
+.welcome-art-tags { display: flex; gap: 8px; margin-top: 20px; }
+.welcome-art-tags span { border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.13); border-radius: 999px; padding: 6px 11px; font-size: 10px; backdrop-filter: blur(8px); }
+.welcome-art-orbit { position: absolute; right: 10%; top: 15%; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: #29254b; background: #ffc95c; font-size: 25px; box-shadow: 0 0 0 12px rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.18); }
+.create-card, .life-panel {
+  border-color: rgba(117, 85, 217, .13) !important;
+  box-shadow: 0 16px 45px rgba(49, 37, 101, .07) !important;
+}
+.create-card { border-top: 4px solid #ff806d !important; }
+.create-card button[class*="bg-ink"], .life-dashboard button[class*="bg-ink"] { background: #7555d9; }
+.create-card button[class*="bg-ink"]:hover, .life-dashboard button[class*="bg-ink"]:hover { background: #5e42bd; }
+.life-profile {
+  background:
+    radial-gradient(circle at 90% 5%, rgba(255, 201, 92, .45), transparent 18rem),
+    linear-gradient(120deg, #30245f 0%, #6249b7 58%, #8268d8 100%) !important;
+  box-shadow: 0 22px 55px rgba(65, 48, 132, .24);
+  position: relative;
+  overflow: hidden;
+}
+.life-profile::after {
+  content: "✦";
+  position: absolute;
+  right: 7%;
+  top: 8%;
+  color: rgba(255,255,255,.17);
+  font-size: 130px;
+  line-height: 1;
+  pointer-events: none;
+}
+.life-profile > * { position: relative; z-index: 1; }
+.life-dashboard .life-panel { background: rgba(255,255,255,.9); backdrop-filter: blur(12px); }
+.life-dashboard .life-panel h2 { color: #30245f; }
+.life-dashboard .life-panel .text-moss { color: #7555d9 !important; }
+.life-dashboard .life-panel button[class*="bg-moss"] { background: #16a889; }
+.life-dashboard .life-panel button[class*="bg-moss"]:hover { background: #128b73; }
+.life-dashboard .rounded-full.bg-white { box-shadow: 0 5px 18px rgba(49,37,101,.06); }
+@media (max-width: 640px) {
+  .welcome-art { min-height: 220px; }
+  .welcome-art-content { padding: 23px; }
+  .welcome-art-orbit { right: 7%; top: 9%; width: 44px; height: 44px; }
+}
