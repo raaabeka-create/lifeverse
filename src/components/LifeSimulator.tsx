@@ -114,7 +114,7 @@ export default function LifeSimulator() {
   }
 
   if (!life) return (
-    <main className="min-h-screen px-5 py-12">
+    <main className="life-welcome min-h-screen px-5 py-12">
       <div className="mx-auto max-w-5xl">
         <header className="mb-16 flex items-center justify-between">
           <div className="text-xl font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
@@ -127,7 +127,7 @@ export default function LifeSimulator() {
             <p className="mt-7 max-w-lg text-lg leading-8 text-stone-600">Start at the beginning. Make decisions, build relationships, manage money and discover the person you become.</p>
             <div className="mt-10 flex flex-wrap gap-3 text-sm text-stone-600"><span className="rounded-full bg-white px-4 py-2">✦ Your story</span><span className="rounded-full bg-white px-4 py-2">↗ Your decisions</span><span className="rounded-full bg-white px-4 py-2">∞ Your legacy</span></div>
           </section>
-          <section className="rounded-3xl border border-line bg-white p-7 shadow-soft md:p-9">
+          <section className="create-card rounded-3xl border border-line bg-white p-7 shadow-soft md:p-9">
             <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div>
             <h2 className="text-2xl font-semibold">Create your life</h2>
             <p className="mt-2 text-sm text-stone-500">Your journey starts with a name and a place.</p>
@@ -145,7 +145,7 @@ export default function LifeSimulator() {
   );
 
   return (
-    <main className="min-h-screen px-4 py-8 md:px-8">
+    <main className="life-dashboard min-h-screen px-4 py-8 md:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="text-lg font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
@@ -153,7 +153,7 @@ export default function LifeSimulator() {
         </header>
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
           <section className="space-y-6">
-            <div className="rounded-3xl bg-ink p-7 text-white md:p-10">
+            <div className="life-profile rounded-3xl bg-ink p-7 text-white md:p-10">
               <p className="text-xs font-bold uppercase tracking-[.2em] text-[#b9cbbd]">{stage} · {life.occupation}</p>
               <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
                 <div><h1 className="text-4xl font-semibold">{life.name}</h1><p className="mt-2 text-sm text-white/55">Age {life.age} · Born {life.birthYear} · {life.education}</p></div>
