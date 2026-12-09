@@ -162,28 +162,28 @@ export default function LifeSimulator() {
               </div>
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"><Metric label="Relationships" value={`${life.relationships}/100`} /><Metric label="Reputation" value={`${life.reputation}/100`} /><Metric label="Age" value={`${life.age} years`} /><Metric label="Year" value={String(life.year)} /></div>
             </div>
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">Your attributes</p><h2 className="mt-1 text-xl font-semibold">Personal stats</h2></div><span className="text-xs text-stone-400">Updated yearly</span></div>
               <div className="grid gap-5 sm:grid-cols-2">{statLabels.map(({ key, label, icon: Icon }) => <div key={key}><div className="mb-2 flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-stone-600"><Icon size={16} />{label}</span><strong>{life.stats[key]}</strong></div><div className="h-2 overflow-hidden rounded-full bg-paper"><div className="h-full rounded-full bg-moss transition-all" style={{ width: `${life.stats[key]}%` }} /></div></div>)}</div>
             </div>
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <div className="mb-5 flex items-center gap-2"><Sparkles className="text-moss" size={18} /><h2 className="text-xl font-semibold">Your story so far</h2></div>
               <div className="space-y-3">{[...life.history].reverse().slice(0, 8).map((entry, index) => <div key={`${entry}-${index}`} className="flex gap-3 border-b border-line pb-3 last:border-0"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-moss" /><p className="text-sm leading-6 text-stone-600">{entry}</p></div>)}</div>
             </div>
           </section>
           <aside className="space-y-5">
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <div className="flex items-center gap-2"><Wallet size={18} className="text-moss" /><h2 className="font-semibold">Life dashboard</h2></div>
               <div className="mt-5 space-y-4 text-sm"><InfoRow label="Career" value={life.occupation} /><InfoRow label="Education" value={life.education} /><InfoRow label="Cash" value={money(life.money)} /><InfoRow label="Home" value={life.origin} /></div>
             </div>
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <p className="text-xs font-bold uppercase tracking-wider text-stone-400">The next chapter</p>
               <h2 className="mt-2 text-xl font-semibold">Ready to grow?</h2>
               <p className="mt-2 text-sm leading-6 text-stone-500">Advance one year to see what life brings. Every year can introduce new opportunities and difficult choices.</p>
               <button disabled={!life.isAlive || !!life.pendingEvent} onClick={() => setLife(current => current ? advanceYear(current) : current)} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-white transition hover:bg-moss disabled:cursor-not-allowed disabled:opacity-40">Age up one year <ArrowRight size={17} /></button>
               {!life.isAlive && <p className="mt-3 text-sm text-rose-600">Your life has ended. Your story remains.</p>}
             </div>
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-2 text-moss"><Cloud size={18} /><span className="text-xs font-bold uppercase tracking-wider">Cloud account</span></div>{userEmail && <button onClick={signOut} title="Sign out" className="text-stone-400 hover:text-ink"><LogOut size={16} /></button>}</div>
               {userEmail ? <><p className="mt-3 break-all text-sm text-stone-600">Signed in as {userEmail}</p><button disabled={busy} onClick={saveCloudLife} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-moss px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{cloudSaved ? <CheckCircle2 size={16} /> : <Cloud size={16} />} Save to cloud</button><button disabled={busy} onClick={loadCloudLife} className="mt-2 w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink disabled:opacity-50">Load latest cloud save</button></> : <><p className="mt-3 text-sm leading-6 text-stone-500">Sign in with an email link to keep a cloud copy of your life.</p><input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-3 text-sm outline-none focus:border-moss" /><button disabled={busy} onClick={sendMagicLink} className="mt-2 w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Please wait…" : "Email me a sign-in link"}</button></>}
               {notice && <p className="mt-3 text-xs leading-5 text-stone-500">{notice}</p>}
