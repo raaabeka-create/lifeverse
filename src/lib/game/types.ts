@@ -1,6 +1,17 @@
 export type StatName = "health" | "happiness" | "intelligence" | "looks" | "discipline";
 export type Stats = Record<StatName, number>;
 export type LifeStage = "childhood" | "teenage" | "young_adult" | "adult" | "senior";
+export type AgeGroupId = "early_childhood" | "childhood" | "teenage" | "young_adult" | "adulthood" | "middle_age" | "senior_years";
+
+export type BirthProfile = {
+  diceRolls: [number, number, number, number, number];
+  familyStructure: string;
+  financialBackground: string;
+  siblings: string;
+  caregiverPersonality: string;
+  birthHealth: string;
+};
+
 export type EventChoice = {
   id: string;
   label: string;
@@ -14,6 +25,8 @@ export type LifeState = {
   name: string;
   origin: string;
   age: number;
+  ageGroup: AgeGroupId;
+  birthProfile: BirthProfile | null;
   birthYear: number;
   year: number;
   occupation: string;
