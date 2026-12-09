@@ -127,7 +127,7 @@ export default function LifeSimulator() {
 
   if (!hydrated) return (
     <main className="life-loading min-h-screen flex items-center justify-center px-6">
-      <div className="text-center"><div className="loading-orbit mx-auto"><span>✨</span></div><p className="mt-6 text-sm font-bold tracking-[.22em] text-violet">LIFEVERSE</p><p className="mt-2 text-sm text-stone-500">Preparing your world…</p></div>
+      <div className="text-center"><div className="loading-orbit mx-auto"><span>✨</span></div><p className="mt-6 text-sm font-bold tracking-[.22em] text-[#7555d9]">LIFEVERSE</p><p className="mt-2 text-sm text-stone-500">Preparing your world…</p></div>
     </main>
   );
 
@@ -213,7 +213,7 @@ export default function LifeSimulator() {
           </aside>
         </div>
       </div>
-      {life.pendingEvent && <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/65 p-3 backdrop-blur-md sm:items-center"><div className="event-card w-full max-w-lg rounded-3xl bg-white p-7 shadow-2xl"><div className="mb-4 inline-flex rounded-2xl bg-gradient-to-br from-violet/10 to-coral/20 p-3 text-violet"><Sparkles /></div><p className="text-xs font-bold uppercase tracking-wider text-moss">A moment in your life · Age {life.age}</p><h2 className="mt-2 text-2xl font-semibold">{life.pendingEvent.title}</h2><p className="mt-3 leading-7 text-stone-600">{life.pendingEvent.description}</p><div className="mt-7 space-y-3">{life.pendingEvent.choices.map(choice => <button key={choice.id} onClick={() => setLife(current => current ? chooseEvent(current, choice.id) : current)} className="w-full rounded-2xl border border-line p-4 text-left transition hover:border-moss hover:bg-[#f7f9f5]"><span className="block font-semibold">{choice.label}</span><span className="mt-1 block text-sm text-stone-500">{choice.description}</span></button>)}</div></div></div>}
+      {life.pendingEvent && <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/65 p-3 backdrop-blur-md sm:items-center"><div className="event-card w-full max-w-lg rounded-3xl bg-white p-7 shadow-2xl"><div className="mb-4 inline-flex rounded-2xl bg-gradient-to-br from-violet/10 to-[#ff806d]/20 p-3 text-[#7555d9]"><Sparkles /></div><p className="text-xs font-bold uppercase tracking-wider text-moss">A moment in your life · Age {life.age}</p><h2 className="mt-2 text-2xl font-semibold">{life.pendingEvent.title}</h2><p className="mt-3 leading-7 text-stone-600">{life.pendingEvent.description}</p><div className="mt-7 space-y-3">{life.pendingEvent.choices.map(choice => <button key={choice.id} onClick={() => setLife(current => current ? chooseEvent(current, choice.id) : current)} className="w-full rounded-2xl border border-line p-4 text-left transition hover:border-moss hover:bg-[#f7f9f5]"><span className="block font-semibold">{choice.label}</span><span className="mt-1 block text-sm text-stone-500">{choice.description}</span></button>)}</div></div></div>}
       {advancing && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#211b48]/75 p-6 text-white backdrop-blur-md"><div className="text-center"><div className="loading-orbit mx-auto"><span>🌍</span></div><h2 className="mt-7 text-2xl font-bold">A new year unfolds…</h2><p className="mt-2 text-sm text-white/70">Time is moving. Your next chapter is taking shape.</p><div className="mt-5 h-1.5 w-48 overflow-hidden rounded-full bg-white/20"><div className="loading-progress h-full rounded-full bg-[#ffc95c]" /></div></div></div>}
     </main>
   );
