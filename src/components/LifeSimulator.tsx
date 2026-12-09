@@ -109,7 +109,7 @@ export default function LifeSimulator() {
     else if (!data) setNotice("No cloud save found yet. Create a life and choose Save to cloud.");
     else {
       const row = data as CloudLife;
-      const restored = row.simulation_state ? normaliseLife(row.simulation_state) : normaliseLife({
+      const restored = row.simulation_state?.id ? normaliseLife(row.simulation_state) : normaliseLife({
         id: row.id, name: row.name, origin: row.origin ?? "Ghana", age: row.age,
         ageGroup: row.age_group ?? getAgeGroupForAge(row.age), birthProfile: row.birth_profile ?? null,
         birthYear: row.birth_year, year: row.current_year, occupation: row.occupation, education: row.education,
