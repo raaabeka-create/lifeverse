@@ -185,3 +185,15 @@ body {
   .world-scene { min-height: 185px; padding-right: 90px; }
   .world-scene::after { right: 4%; top: 16%; font-size: 48px; }
 }
+
+
+/* Age-group onboarding and the permanent birth-roll experience */
+.age-tabs { scrollbar-width: thin; scrollbar-color: rgba(117,85,217,.35) transparent; }
+.age-tab { min-width: 112px; color: #4b456a; border-color: rgba(117,85,217,.16); }
+.age-tab-active { color: #fff; border-color: #7555d9; background: linear-gradient(145deg,#7555d9,#5e42bd); box-shadow: 0 8px 22px rgba(94,66,189,.2); }
+.age-tab-active span:last-child { color: rgba(255,255,255,.8); }
+.birth-roll-card { border: 1px solid rgba(117,85,217,.2); animation: event-pop .28s cubic-bezier(.2,.8,.2,1) both; }
+.birth-roll-card button:disabled { transform: none; }
+@media (max-width: 640px) {
+  .age-tab { min-width: 105px; }
+}
