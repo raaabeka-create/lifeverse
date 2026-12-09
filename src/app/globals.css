@@ -254,3 +254,57 @@ button { cursor: pointer; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* LIFEVERSE live-world HUD and status meters */
+.world-hud {
+  background:var(--lv-surface);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:var(--lv-raised);
+}
+.hud-status {
+  min-width:0;
+  padding:12px 13px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#f0f1ff,#e4e6f7);
+  box-shadow:inset 2px 2px 5px rgba(190,193,218,.42),inset -2px -2px 5px rgba(255,255,255,.85);
+}
+.hud-track {
+  height:10px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#d9dbee;
+  box-shadow:inset 2px 2px 4px rgba(174,177,205,.75),inset -1px -1px 3px rgba(255,255,255,.8);
+}
+.hud-fill {
+  height:100%;
+  border-radius:999px;
+  transition:width .35s ease;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 0 8px currentColor;
+}
+.hud-coral { background:linear-gradient(90deg,#ff667f,#ff9a9e); color:#ff788c; }
+.hud-pink { background:linear-gradient(90deg,#dc70c5,#f6a4dc); color:#e68bd0; }
+.hud-yellow { background:linear-gradient(90deg,#e8ad35,#ffdc78); color:#f6c65d; }
+.hud-blue { background:linear-gradient(90deg,#5687ec,#8bb9ff); color:#6c9df3; }
+.hud-orange { background:linear-gradient(90deg,#ee9149,#ffc07b); color:#f3a15f; }
+.hud-mint { background:linear-gradient(90deg,#2fb596,#7ce0bf); color:#42c9ad; }
+.hud-purple { background:linear-gradient(90deg,#7957e8,#b09aff); color:#9478f0; }
+.world-speed-slider {
+  height:8px;
+  appearance:none;
+  border-radius:999px;
+  outline:none;
+  background:linear-gradient(90deg,#7957e8,#b09aff);
+  box-shadow:inset 2px 2px 4px rgba(71,52,143,.2);
+  cursor:pointer;
+}
+.world-speed-slider::-webkit-slider-thumb {
+  width:20px;height:20px;appearance:none;border-radius:50%;
+  border:3px solid #fff;background:#7957e8;
+  box-shadow:3px 3px 7px rgba(66,52,128,.3);
+}
+.world-speed-slider::-moz-range-thumb {
+  width:14px;height:14px;border-radius:50%;
+  border:3px solid #fff;background:#7957e8;
+  box-shadow:3px 3px 7px rgba(66,52,128,.3);
+}
