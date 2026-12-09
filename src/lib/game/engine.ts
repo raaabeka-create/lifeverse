@@ -56,9 +56,21 @@ export const LIFE_ACTIONS:LifeAction[]=[
  makeAction("business","Start a small business","🚀","career","Invest capital in a venture; skill and reputation affect odds.",18,75,500,{business:5,discipline:2,reputation:2,stress:10,purpose:8},"You launched a small business.","The launch struggled and part of your capital was lost.",.34),
  makeAction("date","Go on a date","❤️","relationships","Create a chance for romance.",16,75,80,{relationships:2,communication:2,happiness:3,romanticBond:8,social:8},"The date went well and a connection developed.","The date was awkward and did not progress.",.38),
  makeAction("treatment","Seek medical attention","🩺","wellbeing","Pay for care to address health problems.",0,120,120,{health:8,stress:-5},"Medical care improved your health.","Treatment was expensive and only partly effective.",.18),
- makeAction("resist","Avoid a risky temptation","🛡️","risk","Practise self-control and protect future options.",13,120,0,{discipline:3,reputation:1,purpose:4,happiness:-1},"You avoided a risky situation.","You felt left out and struggled with temptation.",.03)
+ makeAction("resist","Avoid a risky temptation","🛡️","risk","Practise self-control and protect future options.",13,120,0,{discipline:3,reputation:1,purpose:4,happiness:-1},"You avoided a risky situation.","You felt left out and struggled with temptation.",.03),
+ makeAction("hygiene","Wash and care for yourself","🧼","wellbeing","Maintain hygiene and reduce preventable health risks.",3,120,15,{hygiene:32,health:1,happiness:1},"You took care of your personal hygiene.","You rushed the routine and gained little benefit.",.02),
+ makeAction("meditate","Meditate and reflect","🧘","wellbeing","Reduce stress and strengthen emotional regulation.",12,120,0,{stress:-16,discipline:2,purpose:5,happiness:2},"Reflection helped you regain balance.","Your mind wandered and stress remained high.",.06),
+ makeAction("apprentice","Start an apprenticeship","🧰","education","Learn a trade through practical work.",15,45,120,{technical:8,discipline:5,intelligence:2,energy:-12,purpose:6},"Your apprenticeship built practical competence.","The placement was poorly supervised and cost you time.",.12),
+ makeAction("university","Pursue higher education","🎓","education","Invest in a degree; it costs money and time but can unlock better work.",18,35,700,{academics:8,intelligence:8,discipline:4,stress:10,happiness:-2,energy:-14},"You enrolled in higher education and expanded your career options.","You struggled with the workload and financial pressure.",.18),
+ makeAction("repair-family","Repair a family relationship","💬","relationships","Take responsibility, listen and rebuild trust.",12,120,0,{relationships:5,communication:3,empathy:3,stress:-3},"An honest conversation began repairing the relationship.","The other person was not ready to reconcile.",.28),
+ makeAction("pay-debt","Make a debt repayment","💳","finance","Pay GH₵200 toward outstanding debt.",18,120,200,{discipline:2,purpose:2},"You reduced your outstanding debt.","The repayment strained your available cash.",.02),
+ makeAction("invest","Invest in a diversified asset","📈","finance","Put GH₵500 into a simulated investment that can rise or fall.",18,90,500,{business:2,discipline:2,purpose:3},"You made a long-term investment.","Market conditions moved against your investment.",.25,"Your investment lost value."),
+ makeAction("buy-land","Purchase a plot of land","🌍","finance","Buy a simulated land asset with upkeep and appreciation.",21,75,2500,{discipline:2,purpose:5},"You acquired land as a long-term asset.","The purchase process exposed you to unexpected costs.",.16),
+ makeAction("buy-car","Purchase a vehicle","🚗","finance","Buy a vehicle that provides convenience but depreciates and costs upkeep.",18,85,8000,{happiness:3,purpose:2},"You purchased a vehicle.","The vehicle purchase strained your finances.",.1),
+ makeAction("marry","Get married","💍","relationships","Commit to your partner and combine long-term responsibilities.",21,85,500,{relationships:8,happiness:5,stress:4,purpose:8},"You married your partner and began a new chapter.","The commitment brought pressure and unexpected costs.",.18),
+ makeAction("child","Welcome a child","👶","relationships","Grow your family; dependants increase recurring expenses.",21,55,350,{relationships:5,happiness:5,stress:8,purpose:10},"You welcomed a child into your family.","The transition was emotionally and financially demanding.",.12),
+ makeAction("rent-home","Move into your own home","🏠","wellbeing","Pay a deposit and accept recurring housing costs.",18,90,500,{happiness:4,discipline:2,purpose:5,stress:3},"You moved into your own place and gained independence.","Moving costs and housing pressure were higher than expected.",.12)
 ];
-export function getAvailableActions(state:LifeState){return LIFE_ACTIONS.filter(a=>state.age>=a.ageMin&&state.age<=a.ageMax);}
+export function getAvailableActions(state:LifeState){return LIFE_ACTIONS.filter(a=>state.age>=a.ageMin&&state.age<=a.ageMax&&((a.id!=="marry"&&a.id!=="child")||!!state.family.partner));}
 export function normaliseLife(s:LifeState):LifeState{return {...s,ageGroup:s.ageGroup??getAgeGroupForAge(s.age),birthProfile:s.birthProfile??null,needs:{...needDefaults,...(s.needs??{})},skills:{...skillDefaults,...(s.skills??{})},economy:{savings:0,debt:0,monthlyIncome:0,monthlyExpenses:0,creditScore:600,...(s.economy??{})},family:{partner:null,children:0,dependents:0,familyBond:s.relationships??50,romanticBond:0,...(s.family??{})},assets:s.assets??[],conditions:s.conditions??[],traits:s.traits??[],weaknesses:s.weaknesses??[],actionPoints:Number.isFinite(s.actionPoints)?s.actionPoints:3,actionsTaken:s.actionsTaken??0,rngSeed:s.rngSeed??seed(s.name,s.age,s.year),activeEffects:s.activeEffects??[],achievements:s.achievements??[],lastAction:s.lastAction??null};}
 function log(s:LifeState,line:string){return [...s.history,"Age "+s.age+" · "+s.year+": "+line].slice(-250);}
 export function performAction(original:LifeState,id:string):LifeState{
@@ -80,6 +92,15 @@ export function performAction(original:LifeState,id:string):LifeState{
  if(id==="apply-job"&&ok){n.occupation="Employed";n.economy.monthlyIncome=Math.max(n.economy.monthlyIncome,900);n.economy.monthlyExpenses=Math.max(n.economy.monthlyExpenses,450);}
  if(id==="business"&&ok){n.occupation="Business owner";n.economy.monthlyIncome=Math.max(n.economy.monthlyIncome,650);n.economy.monthlyExpenses=Math.max(n.economy.monthlyExpenses,350);}
  if(id==="date"&&ok&&n.family.romanticBond>=65&&!n.family.partner){n.family.partner="A new romantic partner";}
+ if(id==="university"&&ok){n.education="University student";n.occupation="University student";n.economy.monthlyExpenses+=250;}
+ if(id==="apprentice"&&ok){n.education="Trade apprenticeship";n.occupation="Apprentice";}
+ if(id==="pay-debt"&&ok){n.economy.debt=Math.max(0,round(n.economy.debt-200));}
+ if(id==="invest"&&ok){n.assets.push({id:"investment-"+n.actionsTaken,name:"Diversified investment",value:500,annualUpkeep:0,appreciation:4});}
+ if(id==="buy-land"&&ok){n.assets.push({id:"land-"+n.actionsTaken,name:"Plot of land",value:2500,annualUpkeep:40,appreciation:3});}
+ if(id==="buy-car"&&ok){n.assets.push({id:"vehicle-"+n.actionsTaken,name:"Vehicle",value:8000,annualUpkeep:650,appreciation:-10});}
+ if(id==="marry"&&ok){n.family.partner="Spouse";n.family.familyBond=clamp(n.family.familyBond+12);}
+ if(id==="child"&&ok){n.family.children+=1;n.family.dependents+=1;n.economy.monthlyExpenses+=200;}
+ if(id==="rent-home"&&ok){n.economy.monthlyExpenses+=300;n.traits=Array.from(new Set([...n.traits,"Independent living"]));}
  n.history=log(n,ok?a.successText:a.failureText+" "+a.riskText);
  if(n.stats.health<=0)n.isAlive=false;
  return n;
