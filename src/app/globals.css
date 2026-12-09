@@ -47,44 +47,16 @@ button { cursor: pointer; }
   color:var(--lv-muted);
 }
 
-/* Welcome section: bright, friendly and characterful */
-.life-welcome h1 { color:#302b62; letter-spacing:-.045em; }
-.life-welcome .text-moss, .life-dashboard .text-moss { color:var(--lv-purple) !important; }
-.life-welcome .text-stone-500, .life-dashboard .text-stone-500 { color:var(--lv-muted) !important; }
-.life-welcome .text-stone-600, .life-dashboard .text-stone-600 { color:#646585 !important; }
-.life-welcome .text-stone-400, .life-dashboard .text-stone-400 { color:#9293ad !important; }
-.welcome-art, .world-scene {
-  position:relative; overflow:hidden; isolation:isolate;
-  border:0 !important; border-radius:28px;
-  background-size:cover; background-position:center;
+/* Text-only welcome panel: no photographs, illustrations or video. */
+.welcome-copy {
+  color:#fff;
+  background:linear-gradient(135deg,#7957e8,#4e8df5 58%,#42c9ad);
   box-shadow:var(--lv-raised);
 }
-.welcome-art {
-  min-height:255px;
-  background-image:linear-gradient(100deg,rgba(49,35,112,.88),rgba(95,70,174,.38)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85");
-}
-.world-scene {
-  min-height:210px;
-  background-image:linear-gradient(100deg,rgba(47,35,112,.9),rgba(75,91,170,.36)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85");
-}
-.welcome-art-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(135deg,rgba(121,87,232,.25),transparent); }
-.welcome-art-content { position:relative; padding:28px; max-width:400px; color:white; }
-.welcome-art-kicker { color:#ffe18c; font:800 10px ui-sans-serif,system-ui,sans-serif; letter-spacing:.2em; }
-.welcome-art-content h2 { margin-top:13px; font-size:clamp(28px,4vw,40px); line-height:1.04; font-weight:850; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(25,18,65,.3); }
-.welcome-art-content p { color:rgba(255,255,255,.86) !important; }
-.welcome-art-tags { display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; }
-.welcome-art-tags span {
-  border:1px solid rgba(255,255,255,.35); border-radius:999px;
-  padding:7px 12px; font:700 10px ui-sans-serif,system-ui,sans-serif;
-  color:white; background:rgba(255,255,255,.17); backdrop-filter:blur(8px);
-}
-.welcome-art-orbit {
-  position:absolute; right:9%; top:14%; width:64px; height:64px;
-  display:grid; place-items:center; border-radius:22px;
-  color:#7a4d15; background:linear-gradient(145deg,#ffe99b,#ffc34f);
-  font-size:30px; transform:rotate(9deg);
-  box-shadow:7px 7px 15px rgba(31,22,77,.25),-3px -3px 8px rgba(255,255,255,.4);
-}
+.welcome-copy > p:first-child { color:#fff0a8; }
+.welcome-copy h2 { color:white; letter-spacing:-.035em; }
+.welcome-copy p { color:rgba(255,255,255,.88); }
+.welcome-copy span { display:inline-flex; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.18); color:white; }
 
 /* Cards sit softly above the lavender canvas */
 .create-card, .life-panel, .birth-roll-card, .event-card {
@@ -244,44 +216,16 @@ button { cursor: pointer; }
 @keyframes orbit-bob { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-7px) rotate(4deg); } }
 @keyframes progress-fill { from { width:0%; } to { width:100%; } }
 @keyframes event-pop { from { opacity:0;transform:translateY(12px) scale(.985); } to { opacity:1;transform:translateY(0) scale(1); } }
-@media(max-width:640px) {
-  .welcome-art { min-height:225px; }
-  .welcome-art-content { padding:22px; }
-  .welcome-art-orbit { right:7%;top:9%;width:48px;height:48px;border-radius:17px; }
-  .world-scene { min-height:185px;padding-right:90px; }
-  .age-tab { min-width:105px; }
-}
+@media(max-width:640px) { .age-tab { min-width:105px; } }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
 
-/* LIFEVERSE live-world HUD and status meters */
-.world-hud {
-  background:var(--lv-surface);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:var(--lv-raised);
-}
-.hud-status {
-  min-width:0;
-  padding:12px 13px;
-  border-radius:16px;
-  background:linear-gradient(145deg,#f0f1ff,#e4e6f7);
-  box-shadow:inset 2px 2px 5px rgba(190,193,218,.42),inset -2px -2px 5px rgba(255,255,255,.85);
-}
-.hud-track {
-  height:10px;
-  overflow:hidden;
-  border-radius:999px;
-  background:#d9dbee;
-  box-shadow:inset 2px 2px 4px rgba(174,177,205,.75),inset -1px -1px 3px rgba(255,255,255,.8);
-}
-.hud-fill {
-  height:100%;
-  border-radius:999px;
-  transition:width .35s ease;
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 0 8px currentColor;
-}
+/* LIFEVERSE text-first player status meters */
+.hud-status { min-width:0; padding:12px 13px; border-radius:16px; background:linear-gradient(145deg,#f0f1ff,#e4e6f7); box-shadow:inset 2px 2px 5px rgba(190,193,218,.42),inset -2px -2px 5px rgba(255,255,255,.85); }
+.hud-track { height:10px; overflow:hidden; border-radius:999px; background:#d9dbee; box-shadow:inset 2px 2px 4px rgba(174,177,205,.75),inset -1px -1px 3px rgba(255,255,255,.8); }
+.hud-fill { height:100%; border-radius:999px; transition:width .35s ease; box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 0 8px currentColor; }
 .hud-coral { background:linear-gradient(90deg,#ff667f,#ff9a9e); color:#ff788c; }
 .hud-pink { background:linear-gradient(90deg,#dc70c5,#f6a4dc); color:#e68bd0; }
 .hud-yellow { background:linear-gradient(90deg,#e8ad35,#ffdc78); color:#f6c65d; }
@@ -289,22 +233,3 @@ button { cursor: pointer; }
 .hud-orange { background:linear-gradient(90deg,#ee9149,#ffc07b); color:#f3a15f; }
 .hud-mint { background:linear-gradient(90deg,#2fb596,#7ce0bf); color:#42c9ad; }
 .hud-purple { background:linear-gradient(90deg,#7957e8,#b09aff); color:#9478f0; }
-.world-speed-slider {
-  height:8px;
-  appearance:none;
-  border-radius:999px;
-  outline:none;
-  background:linear-gradient(90deg,#7957e8,#b09aff);
-  box-shadow:inset 2px 2px 4px rgba(71,52,143,.2);
-  cursor:pointer;
-}
-.world-speed-slider::-webkit-slider-thumb {
-  width:20px;height:20px;appearance:none;border-radius:50%;
-  border:3px solid #fff;background:#7957e8;
-  box-shadow:3px 3px 7px rgba(66,52,128,.3);
-}
-.world-speed-slider::-moz-range-thumb {
-  width:14px;height:14px;border-radius:50%;
-  border:3px solid #fff;background:#7957e8;
-  box-shadow:3px 3px 7px rgba(66,52,128,.3);
-}
