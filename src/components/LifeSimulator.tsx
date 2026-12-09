@@ -126,6 +126,7 @@ export default function LifeSimulator() {
             <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl">Every choice creates a different life.</h1>
             <p className="mt-7 max-w-lg text-lg leading-8 text-stone-600">Start at the beginning. Make decisions, build relationships, manage money and discover the person you become.</p>
             <div className="mt-10 flex flex-wrap gap-3 text-sm text-stone-600"><span className="rounded-full bg-white px-4 py-2">✦ Your story</span><span className="rounded-full bg-white px-4 py-2">↗ Your decisions</span><span className="rounded-full bg-white px-4 py-2">∞ Your legacy</span></div>
+            <div className="welcome-art mt-9"><div className="welcome-art-shade" /><div className="welcome-art-content"><span className="welcome-art-kicker">A WORLD OF POSSIBILITIES</span><h2>Big dreams.<br />Unexpected turns.</h2><p>Build a life that is unmistakably yours.</p><div className="welcome-art-tags"><span>Explore</span><span>Connect</span><span>Thrive</span></div></div><div className="welcome-art-orbit">✦</div></div>
           </section>
           <section className="create-card rounded-3xl border border-line bg-white p-7 shadow-soft md:p-9">
             <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div>
