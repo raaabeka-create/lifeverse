@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, User, Wallet, Cloud, CheckCircle2, LogOut, RotateCcw } from "lucide-react";
-import { AGE_GROUPS, advanceYear, chooseEvent, createBirthProfile, createLife, getAgeGroupForAge, getLifeStage } from "@/lib/game/engine";
+import { AGE_GROUPS, advanceYear, chooseEvent, createBirthProfile, createLife, getAgeGroupForAge, getLifeStage, getAvailableActions, getLifeAssessment, normaliseLife, performAction } from "@/lib/game/engine";
 import { createClient } from "@/lib/supabase/client";
 import type { AgeGroupId, BirthProfile, LifeState, StatName } from "@/lib/game/types";
 
@@ -21,12 +21,8 @@ type OnboardingDraft = { name: string; origin: string; ageGroup: AgeGroupId; bir
 type CloudLife = {
   id: string; name: string; origin: string; age: number; age_group?: AgeGroupId | null; birth_profile?: BirthProfile | null;
   birth_year: number; current_year: number; occupation: string; education: string; money: number;
-  stats: LifeState["stats"]; relationships: number; reputation: number; history: string[]; is_alive: boolean;
+  stats: LifeState["stats"]; relationships: number; reputation: number; history: string[]; is_alive: boolean; simulation_state?: LifeState | null;
 };
-
-function normaliseLife(value: LifeState): LifeState {
-  return { ...value, ageGroup: value.ageGroup ?? getAgeGroupForAge(value.age), birthProfile: value.birthProfile ?? null };
-}
 
 export default function LifeSimulator() {
   const supabase = useMemo(() => createClient(), []);
@@ -44,6 +40,8 @@ export default function LifeSimulator() {
   const [hydrated, setHydrated] = useState(false);
   const [advancing, setAdvancing] = useState(false);
   const stage = useMemo(() => life ? getLifeStage(life.age).replaceAll("_", " ") : "", [life]);
+  const availableActions = useMemo(() => life ? getAvailableActions(life) : [], [life]);
+  const assessment = useMemo(() => life ? getLifeAssessment(life) : null, [life]);
   const selectedGroup = AGE_GROUPS.find(group => group.id === selectedAgeGroup) ?? AGE_GROUPS[0];
   const birthProfile = useMemo<BirthProfile | null>(() => birthRolls.length === 5 ? createBirthProfile(birthRolls) : null, [birthRolls]);
 
@@ -111,13 +109,14 @@ export default function LifeSimulator() {
     else if (!data) setNotice("No cloud save found yet. Create a life and choose Save to cloud.");
     else {
       const row = data as CloudLife;
-      setLife({
+      const restored = row.simulation_state ? normaliseLife(row.simulation_state) : normaliseLife({
         id: row.id, name: row.name, origin: row.origin ?? "Ghana", age: row.age,
         ageGroup: row.age_group ?? getAgeGroupForAge(row.age), birthProfile: row.birth_profile ?? null,
         birthYear: row.birth_year, year: row.current_year, occupation: row.occupation, education: row.education,
         money: Number(row.money), stats: row.stats, relationships: row.relationships, reputation: row.reputation,
         history: row.history ?? [], pendingEvent: null, isAlive: row.is_alive
-      });
+      } as LifeState);
+      setLife(restored);
       setCloudSaved(true); setNotice("Your latest cloud save has been loaded.");
     }
     setBusy(false);
@@ -132,7 +131,8 @@ export default function LifeSimulator() {
       user_id: userData.user.id, name: life.name, origin: life.origin, age: life.age, age_group: life.ageGroup,
       birth_profile: life.birthProfile, birth_year: life.birthYear, current_year: life.year,
       occupation: life.occupation, education: life.education, money: life.money, stats: life.stats,
-      relationships: life.relationships, reputation: life.reputation, history: life.history, is_alive: life.isAlive
+      relationships: life.relationships, reputation: life.reputation, history: life.history, is_alive: life.isAlive,
+      simulation_state: life
     };
     const { data: existing } = await supabase.from("lives").select("id").eq("user_id", userData.user.id).order("updated_at", { ascending: false }).limit(1).maybeSingle();
     const result = existing?.id
@@ -253,7 +253,18 @@ export default function LifeSimulator() {
             </div>
             {life.birthProfile && <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><div className="mb-4 flex items-center gap-2"><span className="text-2xl">🍼</span><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">YOUR BIRTH STORY</p><h2 className="text-xl font-semibold">The circumstances you were born into</h2></div></div><div className="grid gap-4 sm:grid-cols-2">{[{label:"Family",value:life.birthProfile.familyStructure},{label:"Financial background",value:life.birthProfile.financialBackground},{label:"Siblings",value:life.birthProfile.siblings},{label:"Caregiver personality",value:life.birthProfile.caregiverPersonality},{label:"Birth health",value:life.birthProfile.birthHealth}].map(item => <InfoRow key={item.label} label={item.label} value={item.value} />)}</div><p className="mt-4 text-xs text-stone-400">Birth dice: {life.birthProfile.diceRolls.join(" · ")} · Permanent results</p></div>}
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">📊 YOUR ATTRIBUTES</p><h2 className="mt-1 text-xl font-semibold">Personal stats</h2></div><span className="text-xs text-stone-400">Updated yearly</span></div><div className="grid gap-5 sm:grid-cols-2">{statLabels.map(({ key, label, icon: Icon }) => <div key={key}><div className="mb-2 flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-stone-600"><Icon size={16} />{label}</span><strong>{life.stats[key]}</strong></div><div className="h-2 overflow-hidden rounded-full bg-paper"><div className="h-full rounded-full bg-moss transition-all" style={{ width: `${life.stats[key]}%` }} /></div></div>)}</div></div>
-            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><div className="mb-5 flex items-center gap-2"><Sparkles className="text-moss" size={18} /><h2 className="text-xl font-semibold">📖 Your story so far</h2></div><div className="space-y-3">{[...life.history].reverse().slice(0, 8).map((entry, index) => <div key={`${entry}-${index}`} className="flex gap-3 border-b border-line pb-3 last:border-0"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-moss" /><p className="text-sm leading-6 text-stone-600">{entry}</p></div>)}</div></div>
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
+              <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">🎮 TAKE CONTROL</p><h2 className="mt-1 text-xl font-semibold">Life actions</h2><p className="mt-1 text-sm text-stone-500">Every action costs time, changes attributes and can succeed or fail.</p></div><div className="rounded-2xl bg-[#f1edff] px-4 py-3 text-center"><div className="text-xs text-[#7555d9]">Action points</div><div className="text-2xl font-black text-[#5e42bd]">{life.actionPoints}/3</div></div></div>
+              {life.lastAction && <p className="mt-4 rounded-xl bg-[#f7f4ff] p-3 text-sm text-[#5e42bd]">Latest action: {life.lastAction}</p>}
+              {life.actionPoints === 0 && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">You have used all actions this year. Advance time to refresh them.</p>}
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">{availableActions.map(item => <button key={item.id} type="button" onClick={() => setLife(current => current ? performAction(current,item.id) : current)} className="rounded-2xl border border-line bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-[#7957e8] hover:bg-[#faf8ff]"><div className="flex items-start justify-between gap-2"><span className="text-2xl">{item.emoji}</span><span className="rounded-full bg-[#f1edff] px-2 py-1 text-[10px] font-bold uppercase text-[#7555d9]">{item.category}</span></div><div className="mt-2 font-semibold text-stone-800">{item.label}</div><p className="mt-1 text-xs leading-5 text-stone-500">{item.description}</p><div className="mt-3 flex items-center justify-between text-[11px] font-semibold text-stone-500"><span>⏳ {item.actionPointCost} action point</span><span>💰 GH₵{item.cashCost}</span></div></button>)}</div>
+            </div>
+            <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><p className="text-xs font-bold uppercase tracking-wider text-stone-400">🧠 NEEDS & DEVELOPMENT</p><h2 className="mt-1 text-xl font-semibold">Your internal systems</h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">{Object.entries(life.needs).map(([key,value]) => <div key={key}><div className="mb-1 flex justify-between text-xs capitalize text-stone-500"><span>{key}</span><strong>{value}</strong></div><div className="h-2 overflow-hidden rounded-full bg-paper"><div className="h-full rounded-full bg-[#4e8df5]" style={{width:String(value)+"%"}} /></div></div>)}</div>
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{Object.entries(life.skills).map(([key,value]) => <div key={key} className="rounded-xl bg-[#f5f3ff] p-3"><div className="text-[10px] capitalize text-stone-500">{key}</div><div className="mt-1 text-lg font-bold text-[#5e42bd]">{Math.round(value)}</div></div>)}</div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-[#eefaf5] p-3 text-sm"><strong>💰 Financial position</strong><p className="mt-1 text-xs text-stone-600">Savings: {money(life.economy.savings)} · Debt: {money(life.economy.debt)}</p><p className="text-xs text-stone-600">Monthly income: {money(life.economy.monthlyIncome)} · Expenses: {money(life.economy.monthlyExpenses)}</p><p className="text-xs text-stone-600">Credit score: {life.economy.creditScore}</p></div><div className="rounded-xl bg-[#fff6e9] p-3 text-sm"><strong>👨‍👩‍👧 Family & assets</strong><p className="mt-1 text-xs text-stone-600">Partner: {life.family.partner ?? "None"} · Children: {life.family.children}</p><p className="text-xs text-stone-600">Assets: {life.assets.length} · Conditions: {life.conditions.length}</p><p className="text-xs text-stone-600">Traits: {life.traits.join(", ") || "Still developing"}</p></div></div>
+            </div>
+            {assessment && <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><p className="text-xs font-bold uppercase tracking-wider text-stone-400">🧭 PERSONAL SWOT ANALYSIS</p><h2 className="mt-1 text-xl font-semibold">Strengths, weaknesses, opportunities & threats</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{[{title:"💪 Strengths",items:assessment.strengths,color:"bg-[#eefaf5]"},{title:"🧩 Weaknesses",items:assessment.weaknesses,color:"bg-[#fff1f2]"},{title:"🚀 Opportunities",items:assessment.opportunities,color:"bg-[#eff5ff]"},{title:"⚠️ Threats",items:assessment.threats,color:"bg-[#fff7e9]"}].map(group => <div key={group.title} className={"rounded-xl p-4 "+group.color}><strong className="text-sm">{group.title}</strong><ul className="mt-2 space-y-1">{group.items.map(item => <li key={item} className="text-xs leading-5 text-stone-600">• {item}</li>)}</ul></div>)}</div></div>}<div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><div className="mb-5 flex items-center gap-2"><Sparkles className="text-moss" size={18} /><h2 className="text-xl font-semibold">📖 Your story so far</h2></div><div className="space-y-3">{[...life.history].reverse().slice(0, 8).map((entry, index) => <div key={`${entry}-${index}`} className="flex gap-3 border-b border-line pb-3 last:border-0"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-moss" /><p className="text-sm leading-6 text-stone-600">{entry}</p></div>)}</div></div>
           </section>
           <aside className="space-y-5">
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft"><div className="flex items-center gap-2"><Wallet size={18} className="text-moss" /><h2 className="font-semibold">🧭 Life dashboard</h2></div><div className="mt-5 space-y-4 text-sm"><InfoRow label="Career" value={life.occupation} /><InfoRow label="Education" value={life.education} /><InfoRow label="Cash" value={money(life.money)} /><InfoRow label="Home" value={life.origin} /><InfoRow label="Starting chapter" value={AGE_GROUPS.find(group => group.id === life.ageGroup)?.label ?? "Life"} /></div></div>
