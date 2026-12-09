@@ -59,9 +59,12 @@ export default function LifeSimulator() {
         const saved = JSON.parse(draft) as OnboardingDraft;
         setName(saved.name ?? "");
         setOrigin(saved.origin ?? "Ghana");
-        setSelectedAgeGroup(saved.ageGroup ?? "early_childhood");
-        setBirthRolls(Array.isArray(saved.birthRolls) ? saved.birthRolls.slice(0, 5) : []);
-        if (saved.birthRolls?.length) setBirthRollOpen(true);
+        setSelectedAgeGroup(AGE_GROUPS.some(group => group.id === saved.ageGroup) ? saved.ageGroup : "early_childhood");
+        const validRolls = Array.isArray(saved.birthRolls)
+          ? saved.birthRolls.filter(value => Number.isInteger(value) && value >= 1 && value <= 6).slice(0, 5)
+          : [];
+        setBirthRolls(validRolls);
+        if (validRolls.length) setBirthRollOpen(true);
       } catch { window.localStorage.removeItem(DRAFT_KEY); }
     }
     setHydrated(true);
