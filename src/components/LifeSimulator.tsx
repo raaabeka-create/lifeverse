@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, BookOpen, BriefcaseBusiness, Heart, Sparkles, UserRound, Wallet, Cloud, CloudCheck, LogOut, RotateCcw } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, User, Wallet, Cloud, CheckCircle2, LogOut, RotateCcw } from "lucide-react";
 import { advanceYear, chooseEvent, createLife, getLifeStage } from "@/lib/game/engine";
 import { createClient } from "@/lib/supabase/client";
 import type { LifeState, StatName } from "@/lib/game/types";
@@ -12,7 +12,7 @@ const statLabels: { key: StatName; label: string; icon: typeof Heart }[] = [
   { key: "happiness", label: "Happiness", icon: Heart },
   { key: "intelligence", label: "Intelligence", icon: BookOpen },
   { key: "looks", label: "Appearance", icon: Sparkles },
-  { key: "discipline", label: "Discipline", icon: BriefcaseBusiness }
+  { key: "discipline", label: "Discipline", icon: Briefcase }
 ];
 const money = (value: number) => new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", maximumFractionDigits: 0 }).format(value);
 
@@ -128,7 +128,7 @@ export default function LifeSimulator() {
             <div className="mt-10 flex flex-wrap gap-3 text-sm text-stone-600"><span className="rounded-full bg-white px-4 py-2">✦ Your story</span><span className="rounded-full bg-white px-4 py-2">↗ Your decisions</span><span className="rounded-full bg-white px-4 py-2">∞ Your legacy</span></div>
           </section>
           <section className="rounded-3xl border border-line bg-white p-7 shadow-soft md:p-9">
-            <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><UserRound /></div>
+            <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div>
             <h2 className="text-2xl font-semibold">Create your life</h2>
             <p className="mt-2 text-sm text-stone-500">Your journey starts with a name and a place.</p>
             <label className="mt-8 block text-xs font-bold uppercase tracking-wider text-stone-500">Your name</label>
@@ -184,9 +184,9 @@ export default function LifeSimulator() {
             </div>
             <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
               <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-2 text-moss"><Cloud size={18} /><span className="text-xs font-bold uppercase tracking-wider">Cloud account</span></div>{userEmail && <button onClick={signOut} title="Sign out" className="text-stone-400 hover:text-ink"><LogOut size={16} /></button>}</div>
-              {userEmail ? <><p className="mt-3 break-all text-sm text-stone-600">Signed in as {userEmail}</p><button disabled={busy} onClick={saveCloudLife} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-moss px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{cloudSaved ? <CloudCheck size={16} /> : <Cloud size={16} />} Save to cloud</button><button disabled={busy} onClick={loadCloudLife} className="mt-2 w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink disabled:opacity-50">Load latest cloud save</button></> : <><p className="mt-3 text-sm leading-6 text-stone-500">Sign in with an email link to keep a cloud copy of your life.</p><input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-3 text-sm outline-none focus:border-moss" /><button disabled={busy} onClick={sendMagicLink} className="mt-2 w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Please wait…" : "Email me a sign-in link"}</button></>}
+              {userEmail ? <><p className="mt-3 break-all text-sm text-stone-600">Signed in as {userEmail}</p><button disabled={busy} onClick={saveCloudLife} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-moss px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{cloudSaved ? <CheckCircle2 size={16} /> : <Cloud size={16} />} Save to cloud</button><button disabled={busy} onClick={loadCloudLife} className="mt-2 w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink disabled:opacity-50">Load latest cloud save</button></> : <><p className="mt-3 text-sm leading-6 text-stone-500">Sign in with an email link to keep a cloud copy of your life.</p><input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-3 text-sm outline-none focus:border-moss" /><button disabled={busy} onClick={sendMagicLink} className="mt-2 w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Please wait…" : "Email me a sign-in link"}</button></>}
               {notice && <p className="mt-3 text-xs leading-5 text-stone-500">{notice}</p>}
-              <div className="mt-4 flex items-center gap-2 text-xs text-stone-400">{cloudSaved ? <CloudCheck size={14} /> : <Cloud size={14} />} {cloudSaved ? "Cloud copy available" : "Local autosave is active"}</div>
+              <div className="mt-4 flex items-center gap-2 text-xs text-stone-400">{cloudSaved ? <CheckCircle2 size={14} /> : <Cloud size={14} />} {cloudSaved ? "Cloud copy available" : "Local autosave is active"}</div>
             </div>
             <div className="rounded-3xl bg-[#e9eee7] p-6"><div className="flex items-center gap-2 text-moss"><Sparkles size={18} /><span className="text-xs font-bold uppercase tracking-wider">A living world</span></div><p className="mt-3 text-sm leading-6 text-stone-600">Your decisions affect your wellbeing, relationships and financial future. There is no single correct way to live.</p></div>
             <button onClick={() => { if (window.confirm("Start a completely new life? Your current local life will be replaced.")) { window.localStorage.removeItem(STORAGE_KEY); setLife(null); setCloudSaved(false); setNotice(""); } }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 text-sm text-stone-500 hover:bg-white"><RotateCcw size={15} /> Start a new life</button>
