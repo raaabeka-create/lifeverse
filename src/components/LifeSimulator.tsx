@@ -206,7 +206,7 @@ export default function LifeSimulator() {
           </section>
           <section className="create-card rounded-3xl border border-line bg-white p-5 shadow-soft md:p-7">
             <div className="mb-5 flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div><div><h2 className="text-2xl font-semibold">🌟 Create your life</h2><p className="mt-1 text-sm text-stone-500">First, choose the chapter you want to begin in.</p></div></div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-500">Your character's name</label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-stone-500">Your character&apos;s name</label>
             <input value={name} onChange={event => setName(event.target.value)} maxLength={32} placeholder="Enter a name" className="mt-2 w-full rounded-xl border border-line bg-paper px-4 py-3 outline-none focus:border-moss" />
             <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-stone-500">Birthplace</label>
             <select value={origin} onChange={event => setOrigin(event.target.value)} className="mt-2 w-full rounded-xl border border-line bg-paper px-4 py-3 outline-none focus:border-moss"><option>Ghana</option><option>Nigeria</option><option>Kenya</option><option>United Kingdom</option><option>United States</option><option>Canada</option></select>
