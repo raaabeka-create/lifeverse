@@ -32,6 +32,8 @@ export default function LifeSimulator() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [cloudSaved, setCloudSaved] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [advancing, setAdvancing] = useState(false);
   const stage = useMemo(() => life ? getLifeStage(life.age).replaceAll("_", " ") : "", [life]);
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export default function LifeSimulator() {
     if (raw) {
       try { setLife(JSON.parse(raw) as LifeState); } catch { window.localStorage.removeItem(STORAGE_KEY); }
     }
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
@@ -113,6 +116,21 @@ export default function LifeSimulator() {
     setUserEmail(null); setCloudSaved(false); setNotice("Signed out. Your local save remains on this device.");
   }
 
+  function advanceWithTransition() {
+    if (!life || !life.isAlive || life.pendingEvent || advancing) return;
+    setAdvancing(true);
+    window.setTimeout(() => {
+      setLife(current => current ? advanceYear(current) : current);
+      setAdvancing(false);
+    }, 950);
+  }
+
+  if (!hydrated) return (
+    <main className="life-loading min-h-screen flex items-center justify-center px-6">
+      <div className="text-center"><div className="loading-orbit mx-auto"><span>✨</span></div><p className="mt-6 text-sm font-bold tracking-[.22em] text-violet">LIFEVERSE</p><p className="mt-2 text-sm text-stone-500">Preparing your world…</p></div>
+    </main>
+  );
+
   if (!life) return (
     <main className="life-welcome min-h-screen px-5 py-12">
       <div className="mx-auto max-w-5xl">
@@ -126,11 +144,11 @@ export default function LifeSimulator() {
             <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl">Every choice creates a different life.</h1>
             <p className="mt-7 max-w-lg text-lg leading-8 text-stone-600">Start at the beginning. Make decisions, build relationships, manage money and discover the person you become.</p>
             <div className="mt-10 flex flex-wrap gap-3 text-sm text-stone-600"><span className="rounded-full bg-white px-4 py-2">✦ Your story</span><span className="rounded-full bg-white px-4 py-2">↗ Your decisions</span><span className="rounded-full bg-white px-4 py-2">∞ Your legacy</span></div>
-            <div className="welcome-art mt-9"><div className="welcome-art-shade" /><div className="welcome-art-content"><span className="welcome-art-kicker">A WORLD OF POSSIBILITIES</span><h2>Big dreams.<br />Unexpected turns.</h2><p>Build a life that is unmistakably yours.</p><div className="welcome-art-tags"><span>Explore</span><span>Connect</span><span>Thrive</span></div></div><div className="welcome-art-orbit">✦</div></div>
+            <div className="welcome-art mt-9"><div className="welcome-art-shade" /><div className="welcome-art-content"><span className="welcome-art-kicker">✨ A WORLD OF POSSIBILITIES</span><h2>Big dreams.<br />Unexpected turns.</h2><p>Build a life that is unmistakably yours.</p><div className="welcome-art-tags"><span>Explore</span><span>Connect</span><span>Thrive</span></div></div><div className="welcome-art-orbit">✦</div></div>
           </section>
           <section className="create-card rounded-3xl border border-line bg-white p-7 shadow-soft md:p-9">
             <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf2eb] text-moss"><User /></div>
-            <h2 className="text-2xl font-semibold">Create your life</h2>
+            <h2 className="text-2xl font-semibold">🌟 Create your life</h2>
             <p className="mt-2 text-sm text-stone-500">Your journey starts with a name and a place.</p>
             <label className="mt-8 block text-xs font-bold uppercase tracking-wider text-stone-500">Your name</label>
             <input value={name} onChange={event => setName(event.target.value)} maxLength={32} placeholder="Enter a name" className="mt-2 w-full rounded-xl border border-line bg-paper px-4 py-3 outline-none focus:border-moss" />
@@ -152,6 +170,7 @@ export default function LifeSimulator() {
           <div className="text-lg font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
           <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-stone-500"><span className="h-2 w-2 rounded-full bg-moss" /> Living story · {life.year}</div>
         </header>
+        <div className="world-scene mb-6 flex items-end rounded-3xl p-6 text-white md:p-8"><div><span className="rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur">✨ YOUR STORY, YOUR WORLD</span><h2 className="mt-3 text-2xl font-bold md:text-3xl">Every year brings a new possibility.</h2><p className="mt-2 max-w-xl text-sm text-white/80">Explore, learn, build relationships and shape the life you want.</p></div></div>
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
           <section className="space-y-6">
             <div className="life-profile rounded-3xl bg-ink p-7 text-white md:p-10">
@@ -163,24 +182,24 @@ export default function LifeSimulator() {
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"><Metric label="Relationships" value={`${life.relationships}/100`} /><Metric label="Reputation" value={`${life.reputation}/100`} /><Metric label="Age" value={`${life.age} years`} /><Metric label="Year" value={String(life.year)} /></div>
             </div>
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
-              <div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">Your attributes</p><h2 className="mt-1 text-xl font-semibold">Personal stats</h2></div><span className="text-xs text-stone-400">Updated yearly</span></div>
+              <div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-wider text-stone-400">📊 YOUR ATTRIBUTES</p><h2 className="mt-1 text-xl font-semibold">Personal stats</h2></div><span className="text-xs text-stone-400">Updated yearly</span></div>
               <div className="grid gap-5 sm:grid-cols-2">{statLabels.map(({ key, label, icon: Icon }) => <div key={key}><div className="mb-2 flex items-center justify-between text-sm"><span className="flex items-center gap-2 text-stone-600"><Icon size={16} />{label}</span><strong>{life.stats[key]}</strong></div><div className="h-2 overflow-hidden rounded-full bg-paper"><div className="h-full rounded-full bg-moss transition-all" style={{ width: `${life.stats[key]}%` }} /></div></div>)}</div>
             </div>
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
-              <div className="mb-5 flex items-center gap-2"><Sparkles className="text-moss" size={18} /><h2 className="text-xl font-semibold">Your story so far</h2></div>
+              <div className="mb-5 flex items-center gap-2"><Sparkles className="text-moss" size={18} /><h2 className="text-xl font-semibold">📖 Your story so far</h2></div>
               <div className="space-y-3">{[...life.history].reverse().slice(0, 8).map((entry, index) => <div key={`${entry}-${index}`} className="flex gap-3 border-b border-line pb-3 last:border-0"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-moss" /><p className="text-sm leading-6 text-stone-600">{entry}</p></div>)}</div>
             </div>
           </section>
           <aside className="space-y-5">
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
-              <div className="flex items-center gap-2"><Wallet size={18} className="text-moss" /><h2 className="font-semibold">Life dashboard</h2></div>
+              <div className="flex items-center gap-2"><Wallet size={18} className="text-moss" /><h2 className="font-semibold">🧭 Life dashboard</h2></div>
               <div className="mt-5 space-y-4 text-sm"><InfoRow label="Career" value={life.occupation} /><InfoRow label="Education" value={life.education} /><InfoRow label="Cash" value={money(life.money)} /><InfoRow label="Home" value={life.origin} /></div>
             </div>
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
               <p className="text-xs font-bold uppercase tracking-wider text-stone-400">The next chapter</p>
-              <h2 className="mt-2 text-xl font-semibold">Ready to grow?</h2>
+              <h2 className="mt-2 text-xl font-semibold">🌱 Ready to grow?</h2>
               <p className="mt-2 text-sm leading-6 text-stone-500">Advance one year to see what life brings. Every year can introduce new opportunities and difficult choices.</p>
-              <button disabled={!life.isAlive || !!life.pendingEvent} onClick={() => setLife(current => current ? advanceYear(current) : current)} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-white transition hover:bg-moss disabled:cursor-not-allowed disabled:opacity-40">Age up one year <ArrowRight size={17} /></button>
+              <button disabled={!life.isAlive || !!life.pendingEvent} onClick={advanceWithTransition} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-white transition hover:bg-moss disabled:cursor-not-allowed disabled:opacity-40">{advancing ? <><span className="mini-spinner" /> Living through the year…</> : <>Age up one year <ArrowRight size={17} /></>}</button>
               {!life.isAlive && <p className="mt-3 text-sm text-rose-600">Your life has ended. Your story remains.</p>}
             </div>
             <div className="life-panel rounded-3xl border border-line bg-white p-6 shadow-soft">
@@ -194,7 +213,8 @@ export default function LifeSimulator() {
           </aside>
         </div>
       </div>
-      {life.pendingEvent && <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 p-3 backdrop-blur-sm sm:items-center"><div className="w-full max-w-lg rounded-3xl bg-white p-7 shadow-2xl"><div className="mb-4 inline-flex rounded-xl bg-[#edf2eb] p-3 text-moss"><Sparkles /></div><p className="text-xs font-bold uppercase tracking-wider text-moss">A moment in your life · Age {life.age}</p><h2 className="mt-2 text-2xl font-semibold">{life.pendingEvent.title}</h2><p className="mt-3 leading-7 text-stone-600">{life.pendingEvent.description}</p><div className="mt-7 space-y-3">{life.pendingEvent.choices.map(choice => <button key={choice.id} onClick={() => setLife(current => current ? chooseEvent(current, choice.id) : current)} className="w-full rounded-2xl border border-line p-4 text-left transition hover:border-moss hover:bg-[#f7f9f5]"><span className="block font-semibold">{choice.label}</span><span className="mt-1 block text-sm text-stone-500">{choice.description}</span></button>)}</div></div></div>}
+      {life.pendingEvent && <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/65 p-3 backdrop-blur-md sm:items-center"><div className="event-card w-full max-w-lg rounded-3xl bg-white p-7 shadow-2xl"><div className="mb-4 inline-flex rounded-2xl bg-gradient-to-br from-violet/10 to-coral/20 p-3 text-violet"><Sparkles /></div><p className="text-xs font-bold uppercase tracking-wider text-moss">A moment in your life · Age {life.age}</p><h2 className="mt-2 text-2xl font-semibold">{life.pendingEvent.title}</h2><p className="mt-3 leading-7 text-stone-600">{life.pendingEvent.description}</p><div className="mt-7 space-y-3">{life.pendingEvent.choices.map(choice => <button key={choice.id} onClick={() => setLife(current => current ? chooseEvent(current, choice.id) : current)} className="w-full rounded-2xl border border-line p-4 text-left transition hover:border-moss hover:bg-[#f7f9f5]"><span className="block font-semibold">{choice.label}</span><span className="mt-1 block text-sm text-stone-500">{choice.description}</span></button>)}</div></div></div>}
+      {advancing && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#211b48]/75 p-6 text-white backdrop-blur-md"><div className="text-center"><div className="loading-orbit mx-auto"><span>🌍</span></div><h2 className="mt-7 text-2xl font-bold">A new year unfolds…</h2><p className="mt-2 text-sm text-white/70">Time is moving. Your next chapter is taking shape.</p><div className="mt-5 h-1.5 w-48 overflow-hidden rounded-full bg-white/20"><div className="loading-progress h-full rounded-full bg-[#ffc95c]" /></div></div></div>}
     </main>
   );
 }
