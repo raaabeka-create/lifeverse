@@ -228,9 +228,8 @@ export default function LifeSimulator() {
   return (
     <main className={`life-dashboard ${theme==="dark"?"theme-dark":""}`}>
       <div className="game-shell">
-        <header className="simple-header"><div className="brand-mark">LIFEVERSE</div><div className="header-controls"><span>Year {life.year} · Age {life.age}</span>{themeToggle}</div></header>
-        <section className="player-line"><div><h1>{life.name}</h1><p>{stage} · {life.origin}</p></div><strong>{money(life.money)}</strong></section>
-        <section className="status-line">{[{label:"Health",value:life.stats.health},{label:"Happiness",value:life.stats.happiness},{label:"Energy",value:life.needs.energy},{label:"Stress",value:life.needs.stress}].map(item=><div className="status-item" key={item.label}><div><span>{item.label}</span><b>{Math.round(item.value)}%</b></div><div className="status-track"><i style={{width:`${Math.max(0,Math.min(100,item.value))}%`}}/></div></div>)}</section>
+        <header className="simple-header"><div className="brand-mark">LIFEVERSE</div><div className="header-controls"><span>{life.name} · {life.age} years</span><strong>{money(life.money)}</strong><span>Year {life.year}</span>{themeToggle}</div></header>
+        <section className="status-line">{[{label:"Health",value:life.stats.health,emoji:"❤️"},{label:"Happiness",value:life.stats.happiness,emoji:"🙂"},{label:"Energy",value:life.needs.energy,emoji:"🧠"}].map(item=><div className="status-item" key={item.label}><div><span>{item.emoji} {item.label}</span><b>{Math.round(item.value)}%</b></div><div className="status-track"><i style={{width:`${Math.max(0,Math.min(100,item.value))}%`}}/></div></div>)}<div className="hud-savings"><small>SAVINGS</small><strong>{money(life.economy.savings)}</strong></div></section>
         <nav className="simple-tabs" aria-label="Life sections">{tabs.map(tab=><button key={tab.id} onClick={()=>setActiveTab(tab.id)} className={activeTab===tab.id?"selected":""}>{tab.label}</button>)}</nav>
         <section className="screen-content">
           {activeTab==="overview"&&<>
