@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, User, Cloud, CheckCircle2, LogOut, RotateCcw, Moon, Sun, CalendarDays, GraduationCap, Landmark, Users, History, Zap, ShieldCheck, TrendingUp, ChevronRight } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, Moon, Sun, ChevronRight } from "lucide-react";
 import { AGE_GROUPS, advanceYear, chooseEvent, createBirthProfile, createLife, getAgeGroupForAge, getLifeStage, getAvailableActions, normaliseLife, performAction } from "@/lib/game/engine";
 import { createClient } from "@/lib/supabase/client";
 import type { AgeGroupId, BirthProfile, LifeState, StatName } from "@/lib/game/types";
