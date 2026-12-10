@@ -127,3 +127,92 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .theme-dark .plain-list>button,.theme-dark .plain-row,.theme-dark .event-choices button{border-color:var(--line);background:transparent;color:var(--ink)}
 @media(max-width:560px){.life-dashboard,.life-welcome{width:calc(100% - 12px);margin:6px auto}.game-shell,.welcome-shell{padding:14px}.status-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.player-line h1{font-size:18px}.player-line>strong{font-size:14px}.simple-tabs{gap:15px}.screen-content{min-height:300px}.summary-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.advance-panel{align-items:flex-start;flex-direction:column}.advance-panel .primary-button{width:100%}.age-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.screen-footer{align-items:flex-start;flex-direction:column}.screen-footer>div{flex-wrap:wrap}.attribute-row{grid-template-columns:95px 25px minmax(40px,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Game screen composition: compact HUD above a simple scrolling option list. */
+.life-dashboard{width:min(calc(100% - 24px),680px);margin:18px auto;border:0;border-radius:0;background:#e8edf1;color:#17191d}
+.life-dashboard .game-shell{padding:0;background:#e8edf1}
+.life-dashboard .simple-header{min-height:62px;padding:10px 13px;border:0;background:#24272d;color:#fff}
+.life-dashboard .brand-mark{color:#fff;font-size:13px;letter-spacing:.12em}
+.life-dashboard .header-controls{gap:11px;color:#f3f4f6;font-size:10px}
+.life-dashboard .header-controls strong{color:#4bd18a;font-size:13px;font-weight:900}
+.life-dashboard .theme-toggle{padding:6px 7px;border-color:#454a53!important;background:#343941!important;color:#fff!important}
+.life-dashboard .status-line{grid-template-columns:repeat(3,minmax(0,1fr))  minmax(80px,.8fr);gap:13px;align-items:center;padding:10px 13px;border:0;background:#24272d;color:#fff}
+.life-dashboard .status-item>div:first-child{margin-bottom:4px;font-size:9px}
+.life-dashboard .status-item>div:first-child span{color:#e6e8ec}
+.life-dashboard .status-item b{color:#fff;font-size:9px}
+.life-dashboard .status-track{height:6px;background:#aeb5bc}
+.life-dashboard .status-track i{background:#39c77d}
+.life-dashboard .status-item:nth-child(2) .status-track i{background:#e5c34b}
+.life-dashboard .status-item:nth-child(3) .status-track i{background:#49a9e6}
+.life-dashboard .hud-savings{display:grid;gap:4px;padding-left:8px;border-left:1px solid #51565e}
+.life-dashboard .hud-savings small{color:#c5c9cf;font-size:8px;font-weight:800;letter-spacing:.08em}
+.life-dashboard .hud-savings strong{color:#ffce64;font-size:12px;white-space:nowrap}
+.life-dashboard .simple-tabs{gap:0;padding:0 12px;border:0;background:#30343b}
+.life-dashboard .simple-tabs button{padding:11px 10px;color:#d4d7dc;font-size:10px}
+.life-dashboard .simple-tabs button.selected{color:#fff}
+.life-dashboard .simple-tabs button.selected:after{height:3px;background:#efb94e}
+.life-dashboard .screen-content{min-height:420px;padding:16px 13px 10px;background:#e8edf1}
+.life-dashboard .screen-heading{justify-content:center;margin:2px 0 15px;text-align:center}
+.life-dashboard .screen-heading h2{font-size:18px;font-weight:900;letter-spacing:0}
+.life-dashboard .screen-heading>span,.life-dashboard .screen-heading>div>span{position:absolute;right:16px;color:#6d747d;font-size:9px}
+.life-dashboard .screen-heading>div{width:100%}
+.life-dashboard .compact-heading{justify-content:flex-start;margin:18px 0 9px;text-align:left}
+.life-dashboard .compact-heading h2{font-size:14px}
+.life-dashboard .life-summary{padding:11px 12px;border:0;border-radius:0;background:#f5f7f8}
+.life-dashboard .life-summary>p:nth-child(2){font-size:10px}
+.life-dashboard .summary-facts{border-color:#dce1e5}
+.life-dashboard .attribute-list{padding:5px 0}
+.life-dashboard .attribute-row{grid-template-columns:100px 25px minmax(40px,1fr);gap:8px}
+.life-dashboard .attribute-row>span{color:#323941;font-size:10px;font-weight:700}
+.life-dashboard .attribute-row>strong{color:#303740;font-size:10px}
+.life-dashboard .attribute-track{height:7px;background:#bdc4ca}
+.life-dashboard .attribute-track i{background:#42b978}
+.life-dashboard .advance-panel{margin-top:16px;padding:13px 0;border-top:1px solid #cbd1d6}
+.life-dashboard .advance-panel .primary-button{min-width:150px;background:#30343b;border-radius:4px;color:#fff}
+.life-dashboard .plain-list{border-top:0}
+.life-dashboard .plain-list>button,.life-dashboard .plain-row{min-height:68px;gap:10px;padding:10px 2px;border-bottom:1px solid #d2d8dd}
+.life-dashboard .action-icon{width:42px;height:42px;border-radius:0;background:transparent;font-size:26px}
+.life-dashboard .action-description strong{color:#15191e;font-size:11px;font-weight:900}
+.life-dashboard .action-description small{color:#454d56;font-size:9px}
+.life-dashboard .action-cost{min-width:68px;padding:8px 7px;border-radius:5px;background:#45494f;color:#fff;font-size:10px;font-weight:850;text-align:center}
+.life-dashboard .action-cost small{color:#d8dce0;font-size:8px}
+.life-dashboard .plain-list>button>svg{display:none}
+.life-dashboard .money-list{border-top:0}
+.life-dashboard .money-list>div{padding:12px 4px;border-bottom:1px solid #d2d8dd;font-size:10px}
+.life-dashboard .money-list span{color:#4c555e}
+.life-dashboard .money-list strong{color:#17191d}
+.life-dashboard .trait-list>span{border:0;border-radius:3px;background:#f7f8f9}
+.life-dashboard .history-list{border-top:0}
+.life-dashboard .history-list p{padding:12px 3px;border-color:#d2d8dd}
+.life-dashboard .screen-footer{padding:10px 13px;border-top:1px solid #d0d6dc;background:#e8edf1;font-size:8px}
+.life-dashboard .screen-footer button{color:#4b4f57}
+.life-dashboard .inline-notice,.life-dashboard .inline-warning{border-radius:2px}
+.life-dashboard .primary-button{border-radius:4px}
+.life-dashboard .theme-dark{background:#171c24}
+.life-dashboard.theme-dark,.life-dashboard.theme-dark .game-shell,.life-dashboard.theme-dark .screen-content{background:#171c24;color:#eef1f5}
+.life-dashboard.theme-dark .simple-header,.life-dashboard.theme-dark .status-line{background:#10141b}
+.life-dashboard.theme-dark .simple-tabs{background:#242b35}
+.life-dashboard.theme-dark .simple-tabs button{color:#b8c1cc}
+.life-dashboard.theme-dark .simple-tabs button.selected{color:#fff}
+.life-dashboard.theme-dark .life-summary,.life-dashboard.theme-dark .trait-list>span{background:#252e39;border-color:#3a4653}
+.life-dashboard.theme-dark .life-summary>p:nth-child(2),.life-dashboard.theme-dark .attribute-row>span,.life-dashboard.theme-dark .attribute-row>strong,.life-dashboard.theme-dark .money-list span,.life-dashboard.theme-dark .money-list strong,.life-dashboard.theme-dark .action-description strong,.life-dashboard.theme-dark .action-description small{color:#edf1f5}
+.life-dashboard.theme-dark .attribute-track{background:#414c59}
+.life-dashboard.theme-dark .plain-list>button,.life-dashboard.theme-dark .plain-row,.life-dashboard.theme-dark .money-list>div,.life-dashboard.theme-dark .history-list p{border-color:#3a4653}
+.life-dashboard.theme-dark .screen-footer{background:#171c24;border-color:#3a4653}
+.life-dashboard.theme-dark .screen-footer button{color:#c2b9ff}
+.life-dashboard.theme-dark .hud-savings{border-color:#555d68}
+@media(max-width:560px){
+ .life-dashboard{width:100%;margin:0 auto}
+ .life-dashboard .game-shell{padding:0}
+ .life-dashboard .simple-header{padding:9px 10px}
+ .life-dashboard .header-controls{gap:7px;font-size:9px}
+ .life-dashboard .header-controls strong{font-size:11px}
+ .life-dashboard .status-line{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px 10px}
+ .life-dashboard .hud-savings{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:5px 0 0;border-top:1px solid #51565e;border-left:0}
+ .life-dashboard .simple-tabs{overflow-x:auto;padding:0 7px}
+ .life-dashboard .simple-tabs button{padding:10px 8px;font-size:9px}
+ .life-dashboard .screen-content{padding:14px 10px}
+ .life-dashboard .screen-heading>span,.life-dashboard .screen-heading>div>span{right:12px}
+ .life-dashboard .action-cost{min-width:58px;padding:7px 5px}
+}
