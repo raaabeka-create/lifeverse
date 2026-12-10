@@ -109,7 +109,7 @@ button { cursor: pointer; }
   background:linear-gradient(135deg,#53d5b7,#24ad91) !important;
   box-shadow:5px 5px 12px #c3c4df,-4px -4px 10px #fff !important;
 }
-.life-welcome button[class*="bg-\[\#7555d9\]"], .birth-roll-card button[class*="bg-"] {
+.life-welcome button[class*="bg-\\[\\#7555d9\\]"], .birth-roll-card button[class*="bg-"] {
   color:white; border:0;
   background:linear-gradient(135deg,#9477fa,#704de0) !important;
 }
@@ -148,7 +148,7 @@ button { cursor: pointer; }
   border:0 !important; border-radius:16px !important;
   background:var(--lv-surface) !important; box-shadow:var(--lv-raised-small);
 }
-.birth-roll-card .text-\[\#7555d9\], .birth-roll-card .text-\[\#5e42bd\] { color:var(--lv-purple) !important; }
+.birth-roll-card .text-\\[\\#7555d9\\], .birth-roll-card .text-\\[\\#5e42bd\\] { color:var(--lv-purple) !important; }
 .birth-roll-card button:disabled { transform:none; }
 .birth-roll-card button[class*="bg-"] { background:linear-gradient(135deg,#9477fa,#704de0) !important; }
 
@@ -183,11 +183,11 @@ button { cursor: pointer; }
 /* Inset information plaques */
 .life-dashboard .life-panel .rounded-2xl.bg-paper,
 .life-welcome .rounded-2xl.bg-paper,
-.life-welcome .rounded-2xl.bg-\[\#f7f4ff\] {
+.life-welcome .rounded-2xl.bg-\\[\\#f7f4ff\\] {
   border:0; border-radius:17px;
   background:var(--lv-surface) !important; box-shadow:var(--lv-inset);
 }
-.life-dashboard aside > .rounded-3xl.bg-\[\#e9eee7\] {
+.life-dashboard aside > .rounded-3xl.bg-\\[\\#e9eee7\\] {
   border:0; border-radius:22px;
   background:linear-gradient(145deg,#dcf7ed,#d4e9df) !important;
   box-shadow:8px 8px 17px #c2d5cb,-8px -8px 17px #f5fff9;
@@ -221,7 +221,6 @@ button { cursor: pointer; }
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
-
 /* LIFEVERSE text-first player status meters */
 .hud-status { min-width:0; padding:12px 13px; border-radius:16px; background:linear-gradient(145deg,#f0f1ff,#e4e6f7); box-shadow:inset 2px 2px 5px rgba(190,193,218,.42),inset -2px -2px 5px rgba(255,255,255,.85); }
 .hud-track { height:10px; overflow:hidden; border-radius:999px; background:#d9dbee; box-shadow:inset 2px 2px 4px rgba(174,177,205,.75),inset -1px -1px 3px rgba(255,255,255,.8); }
@@ -234,31 +233,36 @@ button { cursor: pointer; }
 .hud-mint { background:linear-gradient(90deg,#2fb596,#7ce0bf); color:#42c9ad; }
 .hud-purple { background:linear-gradient(90deg,#7957e8,#b09aff); color:#9478f0; }
 
-
-/* Keep the game as a centered, contained application rather than a full-screen canvas. */
+/* Compact, centered application frame */
 .life-welcome,
 .life-dashboard {
-  width: min( calc(100% - 48px), 1320px );
-  min-height: calc(100vh - 48px);
-  margin: 24px auto;
+  width: min(calc(100% - 80px), 1080px);
+  min-height: auto;
+  margin: 40px auto;
   border: 1px solid rgba(121,87,232,.10);
-  border-radius: 30px;
-  box-shadow: 0 18px 55px rgba(49,43,111,.12), 0 3px 12px rgba(49,43,111,.06);
+  border-radius: 26px;
+  box-shadow: 0 16px 42px rgba(49,43,111,.11), 0 3px 10px rgba(49,43,111,.05);
   overflow: clip;
 }
+.life-welcome,
+.life-dashboard { padding: 26px 30px !important; }
 .life-welcome > div:first-child,
 .life-dashboard > div:first-child {
   width: 100%;
+  max-width: 100%;
 }
-.life-loading {
-  min-height: 100vh;
-}
-@media (max-width: 640px) {
+.life-dashboard .life-profile { padding: 24px !important; }
+.life-dashboard .life-panel { padding: 20px !important; }
+.life-dashboard .world-hud { padding: 16px !important; }
+.life-welcome .welcome-copy { padding: 22px !important; }
+@media (max-width: 760px) {
   .life-welcome,
   .life-dashboard {
-    width: calc(100% - 20px);
-    min-height: calc(100dvh - 20px);
-    margin: 10px auto;
-    border-radius: 22px;
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    border-radius: 20px;
+    padding: 16px !important;
   }
+  .life-dashboard .life-profile,
+  .life-dashboard .life-panel { padding: 16px !important; }
 }
