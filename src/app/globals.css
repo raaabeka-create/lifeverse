@@ -233,3 +233,32 @@ button { cursor: pointer; }
 .hud-orange { background:linear-gradient(90deg,#ee9149,#ffc07b); color:#f3a15f; }
 .hud-mint { background:linear-gradient(90deg,#2fb596,#7ce0bf); color:#42c9ad; }
 .hud-purple { background:linear-gradient(90deg,#7957e8,#b09aff); color:#9478f0; }
+
+
+/* Keep the game as a centered, contained application rather than a full-screen canvas. */
+.life-welcome,
+.life-dashboard {
+  width: min( calc(100% - 48px), 1320px );
+  min-height: calc(100vh - 48px);
+  margin: 24px auto;
+  border: 1px solid rgba(121,87,232,.10);
+  border-radius: 30px;
+  box-shadow: 0 18px 55px rgba(49,43,111,.12), 0 3px 12px rgba(49,43,111,.06);
+  overflow: clip;
+}
+.life-welcome > div:first-child,
+.life-dashboard > div:first-child {
+  width: 100%;
+}
+.life-loading {
+  min-height: 100vh;
+}
+@media (max-width: 640px) {
+  .life-welcome,
+  .life-dashboard {
+    width: calc(100% - 20px);
+    min-height: calc(100dvh - 20px);
+    margin: 10px auto;
+    border-radius: 22px;
+  }
+}
