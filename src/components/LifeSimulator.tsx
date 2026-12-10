@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, User, Wallet, Cloud, CheckCircle2, LogOut, RotateCcw } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Briefcase, Heart, Sparkles, User, Wallet, Cloud, CheckCircle2, LogOut, RotateCcw, Moon, Sun } from "lucide-react";
 import { AGE_GROUPS, advanceYear, chooseEvent, createBirthProfile, createLife, getAgeGroupForAge, getLifeStage, getAvailableActions, getLifeAssessment, normaliseLife, performAction } from "@/lib/game/engine";
 import { createClient } from "@/lib/supabase/client";
 import type { AgeGroupId, BirthProfile, LifeState, StatName } from "@/lib/game/types";
@@ -39,6 +39,7 @@ export default function LifeSimulator() {
   const [cloudSaved, setCloudSaved] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [advancing, setAdvancing] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const stage = useMemo(() => life ? getLifeStage(life.age).replaceAll("_", " ") : "", [life]);
   const availableActions = useMemo(() => life ? getAvailableActions(life) : [], [life]);
   const assessment = useMemo(() => life ? getLifeAssessment(life) : null, [life]);
@@ -46,6 +47,8 @@ export default function LifeSimulator() {
   const birthProfile = useMemo<BirthProfile | null>(() => birthRolls.length === 5 ? createBirthProfile(birthRolls) : null, [birthRolls]);
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("lifeverse.theme");
+    if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       try { setLife(normaliseLife(JSON.parse(raw) as LifeState)); }
@@ -67,6 +70,10 @@ export default function LifeSimulator() {
     }
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("lifeverse.theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     if (life) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(life));
@@ -184,6 +191,8 @@ export default function LifeSimulator() {
     }, 950);
   }
 
+  const themeToggle = <button type="button" onClick={() => setTheme(current => current === "light" ? "dark" : "light")} className="theme-toggle inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-bold" aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"}>{theme === "light" ? <><Moon size={15} /> Dark</> : <><Sun size={15} /> Light</>}</button>;
+
   if (!hydrated) return (
     <main className="life-loading min-h-screen flex items-center justify-center px-6">
       <div className="text-center"><div className="loading-orbit mx-auto"><span>✨</span></div><p className="mt-6 text-sm font-bold tracking-[.22em] text-[#7555d9]">LIFEVERSE</p><p className="mt-2 text-sm text-stone-500">Preparing your world…</p></div>
@@ -191,11 +200,11 @@ export default function LifeSimulator() {
   );
 
   if (!life) return (
-    <main className="life-welcome min-h-screen px-4 py-8 md:px-6 md:py-12">
+    <main className={`life-welcome min-h-screen px-4 py-8 md:px-6 md:py-12 ${theme === "dark" ? "theme-dark" : ""}`}>
       <div className="mx-auto max-w-6xl">
-        <header className="mb-10 flex items-center justify-between">
+        <header className="mb-10 flex items-center justify-between gap-3">
           <div className="text-xl font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
-          <span className="rounded-full border border-line px-4 py-2 text-xs text-stone-500">EARLY ACCESS · 0.1</span>
+          <div className="flex items-center gap-2">{themeToggle}<span className="rounded-full border border-line px-4 py-2 text-xs text-stone-500">EARLY ACCESS · 0.1</span></div>
         </header>
         <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
           <section className="pt-3">
@@ -237,11 +246,12 @@ export default function LifeSimulator() {
   );
 
   return (
-    <main className="life-dashboard min-h-screen px-4 py-8 md:px-8">
+    <main className={`life-dashboard min-h-screen px-4 py-8 md:px-8 ${theme === "dark" ? "theme-dark" : ""}`}>
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="text-lg font-black tracking-[.2em]">LIFEVERSE<span className="text-moss">.</span></div>
           <div className="flex flex-wrap items-center gap-2">
+            {themeToggle}
             <div className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-stone-600 shadow-sm">📅 YEAR {life.year} · AGE {life.age}</div>
           </div>
         </header>
