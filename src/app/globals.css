@@ -365,3 +365,13 @@ button { cursor: pointer; }
 .theme-dark .event-card button:hover { background: #30324d !important; }
 .theme-dark .life-dashboard .life-panel .rounded-xl,
 .theme-dark .life-dashboard .life-panel .rounded-2xl { border-color: #3b3e59; }
+
+.theme-dark .life-dashboard header .rounded-2xl {
+  color: #e0def2 !important;
+  background: #222438 !important;
+  box-shadow: var(--lv-raised-small) !important;
+}
+.theme-dark .life-dashboard .life-profile .rounded-2xl,
+.theme-dark .life-dashboard .life-profile .rounded-2xl span {
+  color: #f0efff !important;
+}
