@@ -266,3 +266,102 @@ button { cursor: pointer; }
   .life-dashboard .life-profile,
   .life-dashboard .life-panel { padding: 16px !important; }
 }
+
+
+/* User-selectable dark theme. Theme preference is stored locally. */
+.theme-dark {
+  color-scheme: dark;
+  --lv-bg: #171827;
+  --lv-surface: #222438;
+  --lv-ink: #f0efff;
+  --lv-muted: #aaa9c4;
+  --lv-shadow-dark: #111321;
+  --lv-shadow-light: #30334c;
+  --lv-raised: 7px 7px 16px #111321, -6px -6px 14px #292c42;
+  --lv-raised-small: 4px 4px 9px #111321, -3px -3px 8px #292c42;
+  --lv-inset: inset 4px 4px 9px #111321, inset -3px -3px 8px #292c42;
+  background: var(--lv-bg) !important;
+  color: var(--lv-ink);
+  border-color: rgba(177,164,255,.12) !important;
+}
+.theme-dark .create-card,
+.theme-dark .life-panel,
+.theme-dark .birth-roll-card,
+.theme-dark .event-card {
+  background: var(--lv-surface) !important;
+  color: var(--lv-ink);
+  border-color: rgba(177,164,255,.12) !important;
+  box-shadow: var(--lv-raised) !important;
+}
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3,
+.theme-dark strong,
+.theme-dark label,
+.theme-dark .create-card h2,
+.theme-dark .life-panel h2,
+.theme-dark .event-card h2 { color: #f0efff !important; }
+.theme-dark p,
+.theme-dark span,
+.theme-dark li { color: #c0bfd5; }
+.theme-dark .text-stone-400 { color: #9695b2 !important; }
+.theme-dark .text-stone-500,
+.theme-dark .text-stone-600 { color: #b6b5ce !important; }
+.theme-dark .text-stone-700,
+.theme-dark .text-stone-800 { color: #e0def2 !important; }
+.theme-dark input,
+.theme-dark select,
+.theme-dark textarea {
+  color: #f0efff !important;
+  background: #1a1c2d !important;
+  border-color: #3b3e59 !important;
+  box-shadow: var(--lv-inset) !important;
+}
+.theme-dark input::placeholder { color: #85849f !important; }
+.theme-dark option { background: #222438; color: #f0efff; }
+.theme-dark .age-tab,
+.theme-dark .birth-roll-card .rounded-xl,
+.theme-dark .birth-roll-card .rounded-2xl,
+.theme-dark .event-card button,
+.theme-dark .life-dashboard .life-panel .rounded-2xl.bg-paper,
+.theme-dark .life-welcome .rounded-2xl.bg-paper {
+  background: #222438 !important;
+  color: #e5e3f7 !important;
+  border-color: #3b3e59 !important;
+  box-shadow: var(--lv-raised-small) !important;
+}
+.theme-dark .age-tab-active {
+  background: linear-gradient(145deg,#8a69f1,#6646d2) !important;
+  color: white !important;
+}
+.theme-dark .life-dashboard .life-panel .border-b { border-color: #3a3c56 !important; }
+.theme-dark .hud-status { background: #222438; box-shadow: var(--lv-inset); }
+.theme-dark .hud-status span { color: #dedcf2 !important; }
+.theme-dark .hud-track { background: #171a2a; box-shadow: var(--lv-inset); }
+.theme-dark .life-dashboard .life-panel .h-2.overflow-hidden { background: #171a2a; }
+.theme-dark .life-dashboard .life-panel .rounded-full.bg-white { background: #222438; }
+.theme-dark .life-dashboard aside > .rounded-3xl.bg-\\[\\#e9eee7\\] {
+  background: linear-gradient(145deg,#263b3a,#243044) !important;
+  box-shadow: var(--lv-raised);
+}
+.theme-dark .theme-toggle {
+  color: #f5e8a8 !important;
+  background: #292b43 !important;
+  border: 1px solid #464967 !important;
+  box-shadow: var(--lv-raised-small) !important;
+}
+.theme-toggle {
+  color: #51418e;
+  background: #f2efff;
+  border: 1px solid rgba(121,87,232,.16);
+  white-space: nowrap;
+}
+.theme-dark .life-welcome header > div:first-child,
+.theme-dark .life-dashboard header > div:first-child {
+  color: #f0efff !important;
+  text-shadow: none;
+}
+.theme-dark .life-dashboard .life-panel .text-rose-600 { color: #ff8298 !important; }
+.theme-dark .event-card button:hover { background: #30324d !important; }
+.theme-dark .life-dashboard .life-panel .rounded-xl,
+.theme-dark .life-dashboard .life-panel .rounded-2xl { border-color: #3b3e59; }
