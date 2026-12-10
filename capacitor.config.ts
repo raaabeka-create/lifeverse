@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: "com.lifeverse.app",
   appName: "LIFEVERSE",
   webDir: "out",
-  bundledWebRuntime: false,
   server: {
     androidScheme: "https"
   }
